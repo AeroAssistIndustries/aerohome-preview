@@ -1,0 +1,17 @@
+name: diag
+on: { push: { branches: [diag-tmp] } }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+          curl -sS -D h.txt -A "$UA" "https://aeroassist.us/private/?nc=$RANDOM" -o p.html
+          echo "== headers"; cat h.txt
+          echo "== size"; wc -c p.html
+          echo "== script tags"; grep -o '<script[^>]*>' p.html | sort | uniq -c
+          echo "== pv ids"; grep -o 'id="pv[A-Za-z]*"' p.html | sort | uniq -c
+          echo "== around vault"; grep -o '.\{300\}pvVault.\{200\}' p.html | head -3
+          echo "== unlock script head"; grep -o '.\{200\}var V=document.getElementById.\{100\}' p.html | head -2
+          echo "== main/footer"; grep -o '<main[^>]*>\|<footer[^>]*>' p.html
+          echo "== b64"; base64 -w0 p.html | gzip -9 | base64 -w0 | wc -c
