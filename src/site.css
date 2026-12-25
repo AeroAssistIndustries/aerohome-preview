@@ -942,3 +942,14 @@ body { font-feature-settings: "ss01" 0; }
   .creds { margin-top: 30px; padding-top: 20px; }
 }
 @media (min-width: 701px) and (max-width: 1080px) { .hero::after { background: linear-gradient(90deg, rgba(10,14,26,.94) 0%, rgba(10,14,26,.84) 48%, rgba(10,14,26,.28) 100%), linear-gradient(0deg, rgba(10,14,26,.9) 0%, rgba(10,14,26,0) 40%); } }
+
+/* ================= QA, 25 Dec 2026: the tight sizes ================= */
+/* top strip: from 760 to 1023px there is room for the short pilot line only, below 760px for none */
+.ubar .end-s { display: none; }
+@media (max-width: 1023px) { .ubar .end-l { display: none; } .ubar .end-s { display: inline; } }
+@media (max-width: 759px) { .ubar .end { display: none; } }
+/* a checkbox keeps its size next to a long label; the slider is easy to grab */
+.check input { flex: none; }
+.range input { min-height: 28px; }
+/* the waitlist column never gets wider than a small phone */
+@media (max-width: 980px) { .wl-grid { grid-template-columns: minmax(0, 1fr); } }
