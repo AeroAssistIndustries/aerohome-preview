@@ -345,7 +345,7 @@
     var run = function () { if (!started || held) return; if (inView && !document.hidden) { var p = film.play(); if (p && p.catch) p.catch(function () {}); } else film.pause(); };
     var startFilm = function () {
       var W = window.innerWidth, px = Math.max(W, 2.1 * window.innerHeight) * (window.devicePixelRatio || 1);
-      film.src = film.getAttribute(W <= 700 ? 'data-phone' : px > 1950 && !/3g/.test(conn.effectiveType || '') ? 'data-2560' : 'data-1600');
+      film.src = film.getAttribute(W <= 700 || (W <= 1100 && window.innerHeight > W) ? 'data-phone' : px > 1950 && !/3g/.test(conn.effectiveType || '') ? 'data-2560' : 'data-1600');
       film.addEventListener('playing', function () { film.classList.add('on'); filmKey.hidden = false; }, { once: true });
       film.addEventListener('timeupdate', meter); started = true; run();
     };

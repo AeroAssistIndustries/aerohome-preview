@@ -29,7 +29,7 @@
 <meta name="twitter:image" content="https://aerohome.us/og.jpg">
 <link rel="preload" href="assets/fonts/oxanium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=202612251634">
+<link rel="stylesheet" href="assets/css/site.css?v=202612251749">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AeroHome","legalName":"AeroHome LLC","url":"https://aerohome.us/","logo":"https://aerohome.us/assets/img/logo-full.png","email":"info@aerohome.us","description":"Autonomous drone and robot home security, headquartered in Arizona.","address":{"@type":"PostalAddress","addressRegion":"AZ","addressCountry":"US"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where and when can I get AeroHome?", "acceptedAnswer": {"@type": "Answer", "text": "AeroHome launches in 2026 as a pilot program in Phoenix and Dallas–Fort Worth, limited to the first 500 homes. Join the waitlist to hold a place. If you live elsewhere, choose “Elsewhere, notify me” and we’ll tell you when AeroHome reaches your area."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Hardware is $999 for the Guardian Kit, $1,499 for the Sentinel Kit or $2,299 for AeroHome Complete, and any kit can be financed over 36 months. Plans are $49, $89 or $149 a month. Use Build your setup to see a first-year total."}}, {"@type": "Question", "name": "Will it wake me up every time a raccoon crosses the yard?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Hub’s on-device AI sorts every detection into person, vehicle, animal or package. You’re alerted when a real person is verified, not for every motion event."}}, {"@type": "Question", "name": "Can I share footage with police?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. One tap calls 911, and your address, a live-feed link and a documented 4K and thermal evidence package are ready for the officers who respond. The Total plan adds video-verified alarm reporting, which many police departments prioritize. Otherwise, your footage is released only by you or under a lawful order."}}, {"@type": "Question", "name": "Does the drone fly over my neighbors?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sentinel is geofenced to your property and never crosses your property line. Anything the camera sees beyond it is blurred at capture."}}, {"@type": "Question", "name": "What happens if someone cuts the power or the internet?", "acceptedAnswer": {"@type": "Answer", "text": "The Hub has cellular and battery backup and records locally, so cutting the power or the internet line keeps the system running on backup."}}, {"@type": "Question", "name": "Will the robot go into bedrooms?", "acceptedAnswer": {"@type": "Answer", "text": "Not by default. Bedrooms are no-go zones enforced on the device, and Guardian’s camera has a physical shutter you can see."}}, {"@type": "Question", "name": "Will it lower my home-insurance premium?", "acceptedAnswer": {"@type": "Answer", "text": "It may. Many insurers discount premiums 5 to 15% for verified, monitored systems, and the Total plan includes 24/7 professional monitoring and an insurance documentation pack. Check with your carrier for your exact discount."}}, {"@type": "Question", "name": "What do waitlist members get?", "acceptedAnswer": {"@type": "Answer", "text": "Priority installation, founder pricing and 60 days of the Total plan, free. Joining the waitlist is free and doesn’t commit you to buy."}}]}</script>
 </head>
@@ -98,8 +98,8 @@
 <!-- ============ HERO ============ -->
 <section class="hero" id="top" aria-label="AeroHome">
   <picture class="hero-pic">
-    <source media="(max-width: 700px)" type="image/avif" srcset="assets/img/hero-phone-1080.avif 1080w, assets/img/hero-phone-1620.avif 1620w" sizes="max(100vw, 46vh)">
-    <source media="(max-width: 700px)" type="image/jpeg" srcset="assets/img/hero-phone-1080.jpg">
+    <source media="(max-width: 700px), (max-width: 1100px) and (orientation: portrait)" type="image/avif" srcset="assets/img/hero-phone-1080.avif 1080w, assets/img/hero-phone-1620.avif 1620w" sizes="max(100vw, 46vh)">
+    <source media="(max-width: 700px), (max-width: 1100px) and (orientation: portrait)" type="image/jpeg" srcset="assets/img/hero-phone-1080.jpg">
     <source type="image/avif" srcset="assets/img/hero-1920.avif 1920w, assets/img/hero-2560.avif 2560w, assets/img/hero-3840.avif 3840w" sizes="max(100vw, 210vh, 1540px)">
     <img src="assets/img/hero-2560.jpg" alt="A modern Arizona home at dusk. The Sentinel drone follows the property line with its spotlight on." width="2560" height="1066" fetchpriority="high" decoding="async">
   </picture>
@@ -329,7 +329,7 @@
     </div>
     <div class="sys-grid">
       <div class="stage" data-product="sentinel">
-        <canvas id="viewer-canvas" role="img" aria-label="3D model of the selected AeroHome product. Drag to turn it." data-src="assets/js/scene.js?v=202612251634"></canvas>
+        <canvas id="viewer-canvas" role="img" aria-label="3D model of the selected AeroHome product. Drag to turn it." data-src="assets/js/scene.js?v=202612251749"></canvas>
         <button class="ask3d" type="button" id="ask3d" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l5.6 3.1v6.6L8 14.4l-5.6-3.1V4.7z"/><path d="M2.6 4.8L8 7.9l5.4-3.1M8 7.9v6.3"/></svg><span>Turn it in 3D</span></button>
         <span class="hint"><svg aria-hidden="true"><use href="#i-drag"/></svg>Drag to turn</span>
       </div>
@@ -794,6 +794,6 @@
 <div class="mbar" id="mbar" aria-hidden="true"><span><b>2026 pilot</b> Phoenix and DFW</span><a class="btn btn-brass btn-sm" href="#waitlist" tabindex="-1">Join the waitlist</a></div>
 <button class="totop" type="button" aria-label="Back to top"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
 
-<script src="assets/js/site.js?v=202612251634" defer></script>
+<script src="assets/js/site.js?v=202612251749" defer></script>
 </body>
 </html>
