@@ -72,9 +72,9 @@
     { c: '2:13:33 a.m.', s: 'You and a monitoring agent see the live feed.' },
     { c: '2:15:41 a.m.', s: 'Evidence package sealed. All clear.' }
   ];
-  var cur = 0;
+  var cur = 0, tacWatch = function () {};
   function setStep(n) {
-    cur = n;
+    cur = n; tacWatch();
     $$('[data-s]', tac).forEach(function (el) {
       var from = +el.getAttribute('data-s');
       var until = el.hasAttribute('data-until') ? +el.getAttribute('data-until') : 99;
@@ -331,15 +331,84 @@
     ['#top', '#waitlist', 'footer'].forEach(function (s) { var el = $(s); if (el) mo.observe(el); });
   }
 
-  /* load the 3D scenes once the page itself has finished loading */
-  function loadScene() {
-    var sc = document.createElement('script');
-    sc.src = document.documentElement.getAttribute('data-scene');
-    sc.async = true;
-    document.body.appendChild(sc);
+  /* ---------- the hero film: the still picture is there at once, the film is read after everything else ----------
+     It shows one lap of the property (25 seconds, no seam). The status panel reads its numbers from the film's own clock. */
+  var film = $('#hero-film'), filmKey = $('#film-key'), conn = navigator.connection || {};
+  if (film) {
+    var pct = $('[data-sweep-pct]'), bar = $('[data-sweep-bar]'), alt = $('[data-sweep-alt]'), inView = true, held = false, started = false, SEC = 25, OPEN = 0.0422;
+    var meter = function () {
+      var p = (OPEN + (film.currentTime || 0) / SEC) % 1;
+      pct.textContent = Math.floor(p * 100) + '%'; bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+      alt.textContent = Math.round((7.5 + 0.15 * Math.sin(44.2 + 43.98 * film.currentTime / SEC)) * 3.281) + ' ft';
+    };
+    meter();
+    var run = function () { if (!started || held) return; if (inView && !document.hidden) { var p = film.play(); if (p && p.catch) p.catch(function () {}); } else film.pause(); };
+    var startFilm = function () {
+      var W = window.innerWidth, px = Math.max(W, 2.1 * window.innerHeight) * (window.devicePixelRatio || 1);
+      film.src = film.getAttribute(W <= 700 ? 'data-phone' : px > 1950 && !/3g/.test(conn.effectiveType || '') ? 'data-2560' : 'data-1600');
+      film.addEventListener('playing', function () { film.classList.add('on'); filmKey.hidden = false; }, { once: true });
+      film.addEventListener('timeupdate', meter); started = true; run();
+    };
+    filmKey.addEventListener('click', function () {
+      held = !held; filmKey.classList.toggle('held', held); filmKey.setAttribute('aria-label', held ? 'Play the background film' : 'Pause the background film');
+      if (held) film.pause(); else run();
+    });
+    document.addEventListener('visibilitychange', run);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[es.length - 1].isIntersecting; run(); }, { threshold: 0.02 }).observe($('.hero'));
+    if (!reduce && !conn.saveData && !/2g/.test(conn.effectiveType || '')) {
+      var soon = function () { setTimeout(startFilm, 250); };
+      if (document.readyState === 'complete') soon(); else window.addEventListener('load', soon);
+    }
   }
-  if (document.documentElement.getAttribute('data-scene')) {
-    if (document.readyState === 'complete') setTimeout(loadScene, 300);
-    else window.addEventListener('load', function () { setTimeout(loadScene, 300); });
+
+  /* ---------- drawings that move: only while they are on screen, and only the side that is showing ---------- */
+  var planSvg = $('.siteplan'), tacSvg = $('#tac svg'), planSeen = false, tacSeen = false;
+  function drawings() {
+    var on = planSeen && why.classList.contains('mode-ah') && !reduce && !document.hidden;
+    if (planSvg.pauseAnimations) { if (on) planSvg.unpauseAnimations(); else planSvg.pauseAnimations(); }
+    why.classList.toggle('plan-on', on);
+    if (tacSvg.pauseAnimations) { if (tacSeen && cur >= 1 && !reduce && !document.hidden) tacSvg.unpauseAnimations(); else tacSvg.pauseAnimations(); }
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { planSeen = es[es.length - 1].isIntersecting; drawings(); }).observe(planSvg);
+    new IntersectionObserver(function (es) { tacSeen = es[es.length - 1].isIntersecting; drawings(); }).observe(tacSvg);
+  }
+  $$('.seg button').concat(stepBtns).forEach(function (b) { b.addEventListener('click', drawings); });
+  document.addEventListener('visibilitychange', drawings);
+  tacWatch = drawings; drawings();
+
+  /* ---------- the products in 3D ----------
+     0 no (data saver, no real graphics hardware), 1 when asked for (graphics built into the processor, little memory), 2 by itself (strong graphics) */
+  function power() {
+    if (/[?&]3d=0\b/.test(location.search)) return 0;
+    if (/[?&]3d=1\b/.test(location.search)) return 2;
+    if (conn.saveData) return 0;
+    try {
+      var g = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+      if (!g) return 0;
+      var i = g.getExtension('WEBGL_debug_renderer_info'), r = String(g.getParameter(i ? i.UNMASKED_RENDERER_WEBGL : g.RENDERER)), l = g.getExtension('WEBGL_lose_context');
+      if (l) l.loseContext();
+      if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r) || (navigator.deviceMemory || 8) <= 2) return 0;
+      return (navigator.deviceMemory || 8) >= 8 && /nvidia|geforce|quadro|rtx|radeon (rx|pro)|\barc\b|apple (m\d|gpu)|adreno \(tm\) [78]\d\d|mali-g7[1-9]\d|immortalis/i.test(r) ? 2 : 1;
+    } catch (e) { return 0; }
+  }
+  var vCanvas = $('#viewer-canvas'), ask = $('#ask3d');
+  if (vCanvas && ask && 'IntersectionObserver' in window) {
+    var asked = false;
+    var start3d = function (strong) {
+      if (asked) return; asked = true;
+      ask.classList.add('busy'); $('span', ask).textContent = 'Getting the 3D ready';
+      var off = function () { ask.remove(); };
+      var sc = document.createElement('script'); sc.src = vCanvas.getAttribute('data-src'); sc.onerror = off;
+      sc.onload = function () { window.AeroHome3D(vCanvas, { strong: strong }).then(off, off); };
+      document.body.appendChild(sc);
+    };
+    ask.addEventListener('click', function () { start3d(false); });
+    var near = new IntersectionObserver(function (es) {
+      if (!es.some(function (x) { return x.isIntersecting; })) return;
+      near.disconnect();
+      var p = power(); if (p === 2) start3d(true); else if (p === 1) ask.hidden = false;
+    }, { rootMargin: '500px 0px' });
+    near.observe(vCanvas);
   }
 })();

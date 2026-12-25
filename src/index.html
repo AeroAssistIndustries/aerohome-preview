@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-scene="assets/js/scene.js?v={{V}}">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -27,8 +27,6 @@
 <meta name="twitter:title" content="AeroHome | Security that doesn't just watch. It defends.">
 <meta name="twitter:description" content="An autonomous patrol drone outside, a safety robot inside, and on-device AI built to stop intruders before a door is touched.">
 <meta name="twitter:image" content="{{SITE}}og.jpg">
-<link rel="preload" as="image" href="assets/img/hero-desktop.jpg" media="(min-width: 701px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/img/hero-mobile.jpg" media="(max-width: 700px)" fetchpriority="high">
 <link rel="preload" href="assets/fonts/oxanium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v={{V}}">
@@ -98,7 +96,14 @@
 <main id="main">
 <!-- ============ HERO ============ -->
 <section class="hero" id="top" aria-label="AeroHome">
-  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <picture class="hero-pic">
+    <source media="(max-width: 700px)" type="image/avif" srcset="assets/img/hero-phone-1080.avif 1080w, assets/img/hero-phone-1620.avif 1620w" sizes="max(100vw, 46vh)">
+    <source media="(max-width: 700px)" type="image/jpeg" srcset="assets/img/hero-phone-1080.jpg">
+    <source type="image/avif" srcset="assets/img/hero-1920.avif 1920w, assets/img/hero-2560.avif 2560w, assets/img/hero-3840.avif 3840w" sizes="max(100vw, 210vh)">
+    <img src="assets/img/hero-2560.jpg" alt="A modern Arizona home at dusk. The Sentinel drone follows the property line with its spotlight on." width="2560" height="1066" fetchpriority="high" decoding="async">
+  </picture>
+  <video class="hero-film" id="hero-film" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-2560="assets/film/home-2560.mp4?v={{V}}" data-1600="assets/film/home-1600.mp4?v={{V}}" data-phone="assets/film/home-phone.mp4?v={{V}}"></video>
+  <button class="film-key" type="button" id="film-key" aria-label="Pause the background film" hidden><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5h3.2v14H7.5zM13.3 5h3.2v14h-3.2z" fill="currentColor"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
   <div class="wrap">
     <div class="hero-copy">
       <h1 class="d1">Security that doesn't just watch. <span class="g">It defends.</span></h1>
@@ -236,7 +241,7 @@
     <div class="sec-head">
       <div>
         <p class="kicker">How it works</p>
-        <h2 class="d2">From first sound to all-clear, <span class="g">in six steps.</span></h2>
+        <h2 class="d2">From first sound to <span class="nw">all-clear,</span> <span class="g">in six steps.</span></h2>
       </div>
       <p class="lede">Every event climbs the same ladder, and the goal is to end it at step four, with the intruder walking away from your fence.</p>
     </div>
@@ -323,7 +328,8 @@
     </div>
     <div class="sys-grid">
       <div class="stage" data-product="sentinel">
-        <canvas id="viewer-canvas" role="img" aria-label="3D model of the selected AeroHome product. Drag to turn it."></canvas>
+        <canvas id="viewer-canvas" role="img" aria-label="3D model of the selected AeroHome product. Drag to turn it." data-src="assets/js/scene.js?v={{V}}"></canvas>
+        <button class="ask3d" type="button" id="ask3d" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l5.6 3.1v6.6L8 14.4l-5.6-3.1V4.7z"/><path d="M2.6 4.8L8 7.9l5.4-3.1M8 7.9v6.3"/></svg><span>Turn it in 3D</span></button>
         <span class="hint"><svg aria-hidden="true"><use href="#i-drag"/></svg>Drag to turn</span>
       </div>
       <div>

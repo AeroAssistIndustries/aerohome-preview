@@ -107,7 +107,6 @@ def legal_page(index_html, title, desc, src_file, out_name):
     head = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', head)
     head = head.replace(f'<link rel="canonical" href="{SITE}">', f'<link rel="canonical" href="{SITE}{out_name}">')
     head = re.sub(r'<link rel="preload"[^>]*>\n?', '', head)
-    head = head.replace(' data-scene="assets/js/scene.js?v=' + V + '"', '')
     body = f'''<body>{sprite}
 {top}<main id="main" class="on-paper">
 <section class="doc">
@@ -132,7 +131,6 @@ def not_found(index_html):
     head = index_html[:index_html.index('<body>')]
     head = re.sub(r'<title>.*?</title>', '<title>Page not found | AeroHome</title>', head)
     head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="This page could not be found. Head back to AeroHome or join the 2026 pilot waitlist.">', head)
-    head = head.replace(' data-scene="assets/js/scene.js?v=' + V + '"', '')
     head = re.sub(r'<link rel="canonical"[^>]*>\n?', '', head)
     head = re.sub(r'<link rel="preload"[^>]*>\n?', '', head)
     # absolute asset paths so the page works from any missing URL depth
@@ -165,6 +163,12 @@ m.addEventListener('click',function(){set(!document.body.classList.contains('men
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
 """
 
+def wide_type(css):
+    """Every fixed type size up to 24 px is multiplied by --u, which src/site.css raises step by step on very wide windows."""
+    f = lambda m: m[0] if float(m[2]) > 24 else '%scalc(%spx*var(--u,1))%s' % (m[1], m[2], m[3])
+    css = re.sub(r'(font-size:\s*)(\d+(?:\.\d+)?)px()(?![\w.])', f, css)
+    return re.sub(r'(font:\s*(?:italic\s+)?(?:\d{3}\s+)?)(\d+(?:\.\d+)?)px(/|\s)', f, css)
+
 def main():
     # 3D bundle
     if os.environ.get('BUILD3D'):
@@ -174,7 +178,8 @@ def main():
         subprocess.run([os.path.join(ROOT, 'node_modules', '.bin', 'esbuild'), os.path.join(SRC, 'main.js'), '--bundle', '--minify',
                         '--format=iife', '--target=es2019', '--outfile=' + os.path.join(ROOT, 'assets', 'js', 'scene.js'), '--log-level=warning'], check=True, env=env)
     esb = os.environ.get('ESBUILD') or os.path.join(ROOT, 'node_modules', '.bin', 'esbuild')
-    subprocess.run([esb, os.path.join(SRC, 'site.css'), '--minify', '--target=safari15,ios15,chrome100,firefox100,edge100',
+    os.makedirs(os.path.join(ROOT, '.tmp', 'css'), exist_ok=True); write(os.path.join(ROOT, '.tmp', 'css', 'site.css'), wide_type(read(os.path.join(SRC, 'site.css'))))
+    subprocess.run([esb, os.path.join(ROOT, '.tmp', 'css', 'site.css'), '--minify', '--target=safari15,ios15,chrome100,firefox100,edge100',
                     '--outfile=' + os.path.join(ROOT, 'assets', 'css', 'site.css'), '--log-level=warning'], check=True)
     subprocess.run([esb, os.path.join(SRC, 'site.js'), '--minify', '--target=es2017', '--outfile=' + os.path.join(ROOT, 'assets', 'js', 'site.js'), '--log-level=warning'], check=True)
     write(os.path.join(ROOT, 'assets', 'js', 'site-lite.js'), SITE_LITE)
