@@ -3,7 +3,7 @@
     python3 tools/build.py            # preview build (noindex)
     python3 tools/build.py --launch   # launch build (indexable)
 """
-import os, re, sys, time, shutil, subprocess
+import hashlib, os, re, sys, time, shutil, subprocess
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SRC = os.path.join(ROOT, 'src')
@@ -61,6 +61,10 @@ def faq_ld(html):
     tag = '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
     return html.replace('</head>', tag + '</head>', 1) if qas else html
 
+def film_v(f):
+    f = os.path.join(ROOT, f)
+    return hashlib.sha1(open(f, 'rb').read()).hexdigest()[:8] if os.path.exists(f) else V
+
 def render(html):
     counts = {}
     def sub_svg(m):
@@ -69,6 +73,7 @@ def render(html):
         return seal(name, counts[name])
     html = re.sub(r'<!--svg:([a-z-]+)-->', sub_svg, html)
     html = html.replace('{{Y}}', YES).replace('{{N}}', NO)
+    html = re.sub(r'(assets/film/[a-z0-9-]+\.mp4)\?v=\{\{V\}\}', lambda m: m[1] + '?v=' + film_v(m[1]), html)  # a film keeps its address until the film itself changes
     html = html.replace('{{SITE}}', SITE).replace('{{V}}', V).replace('{{WAITLIST}}', WAITLIST)
     robots = '' if LAUNCH else '<meta name="robots" content="noindex, nofollow">'
     html = html.replace('<!--robots-->', robots)

@@ -1,0 +1,11 @@
+# Cloudflare Pages. Files that carry a version in their address never change, so browsers keep them; pictures are looked at again after a week.
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/js/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/film/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/img/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
