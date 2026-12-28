@@ -99,3 +99,14 @@
 .road.four{grid-template-columns:repeat(4,1fr)}.road.four::before{background:linear-gradient(90deg,#c69a45 0 26%,transparent 26%),repeating-linear-gradient(90deg,#aab0ba 0 6px,transparent 6px 13px)}
 .road .cur::before{background:#fff;border:3px solid #b98a34;box-shadow:0 0 0 6px rgba(198,154,69,.2)}.road .far::before{background:#fff;border:2px solid #8b93a1}
 @media (max-width:1000px){.road.four{grid-template-columns:1fr}.road.four::before{background:linear-gradient(180deg,#c69a45 0 28%,transparent 28%),repeating-linear-gradient(0deg,#aab0ba 0 6px,transparent 6px 13px)}}
+
+/* guides */
+.gd-l{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,36px)}.gd-l a{display:grid;align-content:start;gap:10px;text-decoration:none}.gd-l img{width:100%;aspect-ratio:16/10;object-fit:cover}.gd-l h2{font-size:1.4rem;font-weight:500;margin-top:8px}.gd-l p{color:var(--soft)}.gd-l a:hover h2{color:var(--gold-hi)}
+.gd-t{min-height:min(58svh,560px);display:flex;align-items:flex-end}.gd-t::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--ink) 0,rgba(6,8,12,.72) 45%,rgba(6,8,12,.2))}.gd-t h1{font-size:clamp(2rem,1.2rem + 2.7vw,3.5rem);max-width:20ch}.gd-t p{color:var(--soft);margin-top:14px}.gd-t .wrap{padding-bottom:46px}
+.gd{display:grid;grid-template-columns:minmax(200px,3fr) minmax(0,9fr);gap:clamp(30px,6vw,110px);align-items:start}
+.gd nav{position:sticky;top:calc(var(--head) + 36px);display:grid}.gd nav a{padding:11px 0;border-top:1px solid var(--rule-t);text-decoration:none;color:var(--soft-t)}.gd nav a:hover{color:var(--gold-t)}
+.gd-b{max-width:68ch;font-size:1.09rem;line-height:1.7;color:#2b323d}.gd-b h2{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem);margin:54px 0 14px;color:var(--ink-t);scroll-margin-top:calc(var(--head) + 24px)}.gd-b h2:first-of-type{margin-top:44px}.gd-b p+p,.gd-b ul+p,.gd-b p+ul{margin-top:16px}.gd-b li{padding:12px 0;border-top:1px solid var(--rule-t)}.gd-b li:last-child{border-bottom:1px solid var(--rule-t)}
+.gd-s{border-left:3px solid #c69a45;padding-left:24px;font-size:1.22rem;line-height:1.6;color:var(--ink-t)}
+.gd-src{margin-top:54px;padding-top:20px;border-top:1px solid #8b93a1;font-size:.95rem}.gd-src h2{font-size:1.1rem!important;margin:0 0 8px!important}.gd-src li{border:0!important;padding:5px 0}
+@media (max-width:900px){.gd-l,.gd{grid-template-columns:1fr}.gd nav{position:static}}
+.go li{display:grid}.go li a{height:100%}

@@ -93,11 +93,27 @@ def page(path):
     if qas and slug == 'faq':
         clean = lambda t: H.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', t))).strip()
         s = s.replace('</head>', '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': clean(q), 'acceptedAnswer': {'@type': 'Answer', 'text': clean(a)}} for q, a in qas]}, ensure_ascii=False) + '</script>\n</head>', 1)
+    if slug not in ('index', '404'):
+        name = meta['title'].split(' | ')[0]; trail = [('Home', SITE)] + ([('Guides', SITE + 'guides')] if slug.startswith('guide-') else []) + [(name, url)]
+        data = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(trail)]}]
+        if meta.get('kind') == 'article': data.append({'@context': 'https://schema.org', '@type': 'Article', 'headline': name, 'description': meta['desc'], 'datePublished': '2026-12-28', 'dateModified': '2026-12-28', 'mainEntityOfPage': url, 'image': SITE + 'og.jpg', 'author': {'@type': 'Organization', 'name': 'AeroHome'}, 'publisher': {'@type': 'Organization', 'name': 'AeroHome', 'url': SITE}})
+        s = s.replace('</head>', ''.join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>\n' for d in data) + '</head>', 1)
     s = curly(s); s = re.sub(r'(/assets/(?:css|js|film|3d)/[\w.-]+)(?=["\'])', lambda m: m.group(1) + '?v=' + ver(m.group(1)[1:]), s); s = re.sub(r'>\s*\n\s*<', '>\n<', s)
     if LAUNCH: s = re.sub(r'(?<![\w/.])(/assets/(?:img|docs)/[\w.-]+\.(?:avif|webp|jpg|png|svg|pdf))(?![\w?])', lambda m: m.group(1) + '?v=' + ver(m.group(1)[1:]), s)   # a changed picture shows at once, not after a week
     write(os.path.join(ROOT, slug + '.html'), s); index(slug, meta, s); return slug, meta
 
+def clash():
+    """two stylesheets on one page must not both restyle the same bare class: that once broke the home page"""
+    bare = lambda f: set(re.findall(r'(?:^|[},])\s*(\.[a-z][\w-]*)(?=\s*[{,])', re.sub(r'/\*.*?\*/|@media[^{]*\{', '', read(os.path.join(SRC, 'css', f + '.css')), flags=re.S)))
+    for p in sorted(os.listdir(os.path.join(SRC, 'pages'))):
+        m = re.search(r'^css: (.*)$', read(os.path.join(SRC, 'pages', p)), re.M); L = m.group(1).split() if m else []
+        for i, a in enumerate(L):
+            for b in L[i + 1:]:
+                both = bare(a) & bare(b)
+                if both: sys.exit(f'{p}: {a}.css and {b}.css both style {sorted(both)}')
+
 def main():
+    clash()
     for d in ('css', 'js'): os.makedirs(os.path.join(ROOT, 'assets', d), exist_ok=True)
     for f in sorted(os.listdir(os.path.join(SRC, 'css'))): subprocess.run([ESB, os.path.join(SRC, 'css', f), '--minify', TARGET.replace('es2019,', ''), '--outfile=' + os.path.join(ROOT, 'assets', 'css', f), '--log-level=warning', '--allow-overwrite'], check=True)
     models = hashlib.sha1(''.join(ver(f'assets/3d/{m}.glb') for m in ('sentinel', 'post', 'guardian', 'hub')).encode()).hexdigest()[:6]

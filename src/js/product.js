@@ -26,10 +26,15 @@ $$('.viewer').forEach((box) => {
       const st = {}; $$('[data-drive]').forEach((i) => (st[i.dataset.drive] = +i.value)); api = await window.AeroStage(cv, name, { still: reduce, pins, start: st }); box.classList.add('live'); wait && wait.remove(); box.dispatchEvent(new CustomEvent('stage', { detail: api, bubbles: true })); }
     catch (e) { box.classList.add('flat'); wait && wait.remove(); $$('.pin', box).forEach((p) => p.remove()); }
   };
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); (window.requestIdleCallback || setTimeout)(start, { timeout: 600 }); } }, { rootMargin: '500px' }).observe(box);
+  // on a phone the model waits for a tap: it's a couple of megabytes, and the picture already shows the machine
+  const small = matchMedia('(pointer:coarse), (max-width:760px)').matches;
+  const go = document.createElement('button');
+  if (small) { box.classList.add('tap'); if (wait) wait.hidden = true; go.type = 'button'; go.className = 'v-go btn btn-line'; go.textContent = 'Turn it in 3D'; box.append(go); go.addEventListener('click', () => open3d()); }
+  else new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); (window.requestIdleCallback || setTimeout)(start, { timeout: 600 }); } }, { rootMargin: '500px' }).observe(box);
+  const open3d = async () => { if (busy) return; go.remove(); box.classList.remove('tap'); if (wait) wait.hidden = false; await start(); };
   const scope = box.closest('section');
-  $$('[data-do]', scope).forEach((b) => b.addEventListener('click', () => { if (!api) return; const k = b.dataset.do, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); api.set(k, on ? 1 : 0); if (on && (k === 'fly' || k === 'apart')) { const o = $(`[data-do=${k === 'fly' ? 'apart' : 'fly'}]`, scope); o && o.setAttribute('aria-pressed', false); } if (card) { card.hidden = true; $$('.pin', box).forEach((q) => q.classList.remove('sel')); } box.classList.toggle('busy', on && (k === 'fly' || k === 'apart')); }));
-  $$('[data-drive]', scope).forEach((i) => i.addEventListener('input', () => api && api.set(DRIVE[i.dataset.drive], +i.value)));
+  $$('[data-do]', scope).forEach((b) => b.addEventListener('click', async () => { if (!api && small) await open3d(); if (!api) return; const k = b.dataset.do, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); api.set(k, on ? 1 : 0); if (on && (k === 'fly' || k === 'apart')) { const o = $(`[data-do=${k === 'fly' ? 'apart' : 'fly'}]`, scope); o && o.setAttribute('aria-pressed', false); } if (card) { card.hidden = true; $$('.pin', box).forEach((q) => q.classList.remove('sel')); } box.classList.toggle('busy', on && (k === 'fly' || k === 'apart')); }));
+  $$('[data-drive]', scope).forEach((i) => i.addEventListener('input', () => { if (api) api.set(DRIVE[i.dataset.drive], +i.value); else if (small) open3d().then(() => api && api.set(DRIVE[i.dataset.drive], +i.value)); }));
 });
 // before and after
 $$('.wipe').forEach((w) => { const r = $('input', w), set = () => w.style.setProperty('--w', r.value + '%'); r.addEventListener('input', set); set(); });

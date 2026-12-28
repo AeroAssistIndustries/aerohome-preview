@@ -80,3 +80,9 @@ s{color:var(--mute);margin-left:10px;text-decoration-thickness:1px}
   .cmp tbody th{padding-right:8px;font-size:.93rem;line-height:1.4}.cmp td{padding:12px 4px;font-size:.9rem}.cmp thead th{padding-inline:4px;font-size:.92rem}
   .ins dl{grid-template-columns:1fr}
 }
+
+/* what arrives */
+.arrive{background:linear-gradient(180deg,#fff,#fff);color:var(--ink-t);padding-block:clamp(60px,7vw,110px)}.arrive .lede{color:var(--soft-t)}
+.arrive>picture img{display:block;width:100%;height:auto;margin-block:clamp(10px,2vw,30px) clamp(30px,4vw,60px)}
+.arrive .cmp thead th{border-color:#8b93a1}.arrive .cmp tbody th{color:var(--ink-t);border-color:var(--rule-t)}.arrive .cmp td{border-color:var(--rule-t)}.arrive .cmp .no{color:#767f8e}
+@media (max-width:760px){.arrive>picture img{aspect-ratio:1;object-fit:cover;object-position:34% 50%}}

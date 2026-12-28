@@ -83,3 +83,8 @@
   .post::after{background:linear-gradient(0deg,var(--ink) 0,rgba(6,8,12,.86) 34%,transparent 66%)}
   .slide{grid-template-columns:1fr;gap:4px}
 }
+
+.v-go{position:absolute!important;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(8,11,16,.72)}
+.v-wait[hidden]{display:none}
+.viewer.tap .v-still img{opacity:1}
+.viewer.tap .v-still img{object-fit:contain;-webkit-mask:none;mask:none}
