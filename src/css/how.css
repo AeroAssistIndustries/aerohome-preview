@@ -1,5 +1,6 @@
 .how-hero{min-height:min(76svh,820px);display:flex;align-items:center}
-.how-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,6,10,.92),rgba(5,6,10,.6) 34%,rgba(5,6,10,.06) 62%),linear-gradient(0deg,var(--ink),transparent 22%)}
+.how-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,6,10,.92),rgba(5,6,10,.62) 32%,rgba(5,6,10,0) 50%),linear-gradient(0deg,var(--ink),transparent 16%)}
+.how-hero>picture img{object-position:50% 12%;transform:scale(1.2);transform-origin:24% 26%;filter:brightness(1.18)}
 .how-hero .in{display:grid;gap:20px;max-width:34rem}
 .six{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(34px,4vw,64px) clamp(24px,4vw,70px);counter-reset:s}
 .six li{counter-increment:s;padding-top:20px;border-top:1px solid var(--rule2)}
@@ -14,6 +15,6 @@
 .lot-out dl{display:flex;gap:clamp(30px,5vw,80px);border-top:2px solid #c69a45;padding-top:18px}.lot-out dt{color:var(--mute-t);font-size:.95rem}.lot-out dd{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.4rem)}
 .setup{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px)}.setup li{border-top:2px solid #c69a45;padding-top:18px}.setup p{margin-top:6px;color:var(--soft-t)}
 @media (max-width:1000px){.six{grid-template-columns:1fr 1fr}.cov{grid-template-columns:1fr}#cov{margin-inline:calc(var(--pad)*-1)}.cov-say{min-height:0}}
-@media (max-width:760px),(max-width:1100px) and (orientation:portrait){.how-hero{align-items:flex-end;min-height:88svh}.how-hero::after{background:linear-gradient(0deg,var(--ink) 0,rgba(6,8,12,.9) 40%,transparent 72%)}.how-hero .in{padding-bottom:40px}}
+@media (max-width:760px),(max-width:1100px) and (orientation:portrait){.how-hero{align-items:flex-end;min-height:88svh}.how-hero::after{background:linear-gradient(0deg,var(--ink) 0,rgba(6,8,12,.9) 33%,transparent 56%)}.how-hero>picture img{transform:none;object-position:56% 50%}.how-hero .in{padding-bottom:40px}}
 @media (max-width:760px){.setup{grid-template-columns:1fr}}
 @media (max-width:560px){.six{grid-template-columns:1fr;gap:28px}}

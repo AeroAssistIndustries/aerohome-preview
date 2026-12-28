@@ -82,6 +82,7 @@ def page(path):
         clean = lambda t: H.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', t))).strip()
         s = s.replace('</head>', '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': clean(q), 'acceptedAnswer': {'@type': 'Answer', 'text': clean(a)}} for q, a in qas]}, ensure_ascii=False) + '</script>\n</head>', 1)
     s = curly(s); s = re.sub(r'(/assets/(?:css|js|film|3d)/[\w.-]+)(?=["\'])', lambda m: m.group(1) + '?v=' + ver(m.group(1)[1:]), s); s = re.sub(r'>\s*\n\s*<', '>\n<', s)
+    if LAUNCH: s = re.sub(r'(?<![\w/.])(/assets/(?:img|docs)/[\w.-]+\.(?:avif|webp|jpg|png|svg|pdf))(?![\w?])', lambda m: m.group(1) + '?v=' + ver(m.group(1)[1:]), s)   # a changed picture shows at once, not after a week
     write(os.path.join(ROOT, slug + '.html'), s); return slug, meta
 
 def main():
