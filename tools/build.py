@@ -66,6 +66,18 @@ def expand(s, ctx):
 CROP = {'x-sentinel': (.15, .84, .155, .92), 'x-post': (.19, .80, .175, .93), 'x-guardian': (.185, .80, .06, 1.), 'x-hub': (.21, .775, 0., 1.)}  # the part of each taken-apart picture that has something in it
 import sizes
 
+FOUND = []
+def index(slug, meta, s):
+    """one search entry for each part of a page that has a heading"""
+    if slug == '404': return
+    m = s[s.index('<main'):s.index('</main>')]; m = re.sub(r'<(script|style|svg|dialog)\b.*?</\1>|<!--.*?-->', ' ', m, flags=re.S); clean = lambda t: H.unescape(re.sub(r'\s+([.,?])', r'\1', re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t)))).strip(); name = clean(meta['title']).split(' | ')[0]
+    for q, a in re.findall(r'<details class="qa"[^>]*><summary>(.*?)</summary><div>(.*?)</div></details>', m, re.S): FOUND.append([f'/{slug}?q=' + H.escape(clean(q)[:40]).replace(' ', '%20') if slug == 'faq' else f'/{slug}', clean(q), name, clean(a)[:400]])
+    m = re.sub(r'<details class="qa".*?</details>', ' ', m, flags=re.S)
+    for sec in re.split(r'(?=<section\b)', m):
+        h = re.search(r'<h[12]\b[^>]*>(.*?)</h[12]>', sec, re.S)
+        if not h or 'class="close' in sec[:80]: continue
+        i = re.match(r'<section[^>]*\bid="([^"]+)"', sec); first = '<h1' in h.group(0); FOUND.append([('/' + ('' if slug == 'index' else slug)) + ('#' + i.group(1) if i and not first else ''), clean(h.group(1)), name, clean(sec.replace(h.group(0), ' '))[:700]])
+
 def page(path):
     raw = read(path); m = re.match(r'---\n(.*?)\n---\n', raw, re.S); meta = dict(l.split(': ', 1) for l in m.group(1).splitlines() if ': ' in l); body = raw[m.end():]; meta = {k: offer(v) for k, v in meta.items()}; slug = os.path.splitext(os.path.basename(path))[0]
     url = SITE + ('' if slug == 'index' else slug)
@@ -83,7 +95,7 @@ def page(path):
         s = s.replace('</head>', '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': clean(q), 'acceptedAnswer': {'@type': 'Answer', 'text': clean(a)}} for q, a in qas]}, ensure_ascii=False) + '</script>\n</head>', 1)
     s = curly(s); s = re.sub(r'(/assets/(?:css|js|film|3d)/[\w.-]+)(?=["\'])', lambda m: m.group(1) + '?v=' + ver(m.group(1)[1:]), s); s = re.sub(r'>\s*\n\s*<', '>\n<', s)
     if LAUNCH: s = re.sub(r'(?<![\w/.])(/assets/(?:img|docs)/[\w.-]+\.(?:avif|webp|jpg|png|svg|pdf))(?![\w?])', lambda m: m.group(1) + '?v=' + ver(m.group(1)[1:]), s)   # a changed picture shows at once, not after a week
-    write(os.path.join(ROOT, slug + '.html'), s); return slug, meta
+    write(os.path.join(ROOT, slug + '.html'), s); index(slug, meta, s); return slug, meta
 
 def main():
     for d in ('css', 'js'): os.makedirs(os.path.join(ROOT, 'assets', d), exist_ok=True)
@@ -92,6 +104,7 @@ def main():
     for f in sorted((f for f in os.listdir(os.path.join(SRC, 'js')) if not f.startswith('_')), key=lambda f: (f != 'stage.js', f)):  # the stage first, so the pages can carry its version
         subprocess.run([ESB, os.path.join(SRC, 'js', f), '--bundle', '--minify', '--format=iife', TARGET, '--outfile=' + os.path.join(ROOT, 'assets', 'js', f), '--log-level=warning', '--allow-overwrite', '--define:MODELS_V="' + models + '"', '--define:STAGE_V="' + ver('assets/js/stage.js')[:6] + '"'], check=True, env=dict(os.environ, NODE_PATH=os.path.join(ROOT, 'node_modules')))
     done = [page(os.path.join(SRC, 'pages', f)) for f in sorted(os.listdir(os.path.join(SRC, 'pages')))]
+    write(os.path.join(ROOT, 'assets', 'js', 'search.json'), json.dumps(FOUND, ensure_ascii=False, separators=(',', ':')))
     idx = [s for s, m in done if m.get('index', 'yes') == 'yes' and s != '404']
     if LAUNCH:
         write(os.path.join(ROOT, 'robots.txt'), f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n'); day = time.strftime('%Y-%m-%d')

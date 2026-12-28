@@ -8,3 +8,7 @@ q.addEventListener('input', () => {
   heads.forEach((h) => { let e = h.nextElementSibling, any = false; while (e && e.tagName !== 'H2') { if (!e.hidden) any = true; e = e.nextElementSibling; } h.hidden = !any; });
   none.hidden = n > 0; nav.hidden = !!words.length;
 });
+
+// a question opened from search
+const want = new URLSearchParams(location.search || location.hash.slice(1)).get('q');
+if (want) { const d = qa.find((x) => x.querySelector('summary').textContent.startsWith(want)); if (d) { d.open = true; requestAnimationFrame(() => d.scrollIntoView({ block: 'center' })); } }

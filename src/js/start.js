@@ -21,7 +21,7 @@ zip.addEventListener('input', () => { const d = zip.value.replace(/\D/g, '').sli
 form.addEventListener('change', (e) => e.target.type === 'radio' && draw());
 // on a phone the running total sits just above the last step
 const narrow = matchMedia('(max-width:1000px)'), side = $('#sum'), grid = $('.st-grid'), place = () => (narrow.matches ? steps[2].before(side) : grid.append(side)); narrow.addEventListener('change', place); place();
-const q = new URLSearchParams(location.search || location.hash.slice(1)); ['kit', 'plan'].forEach((n) => { const i = $(`input[name=${n}][value="${(q.get(n) || '').replace(/[^a-z]/g, '')}"]`, form); if (i) i.checked = true; }); draw();
+const q = new URLSearchParams(location.search || location.hash.slice(1)); if (/^\d{5}$/.test(q.get('zip') || '')) { zip.value = q.get('zip'); where(); } ['kit', 'plan'].forEach((n) => { const i = $(`input[name=${n}][value="${(q.get(n) || '').replace(/[^a-z]/g, '')}"]`, form); if (i) i.checked = true; }); draw();
 { const z = (q.get('zip') || '').replace(/\D/g, '').slice(0, 5); if (z.length === 5) { zip.value = z; where(); } }
 
 form.addEventListener('submit', async (e) => {

@@ -4,19 +4,43 @@ const doc = document.documentElement, body = document.body, head = $('.top'), me
 const topOf = () => doc.style.setProperty('--mega-top', Math.max(0, Math.round(head.getBoundingClientRect().bottom)) + 'px');
 topOf(); addEventListener('scroll', topOf, { passive: true }); addEventListener('resize', topOf);
 
-// product menu: opens on hover with a mouse, on click with anything
-const has = $('.nav .has'), key = $('button', has); let t;
-const open = (o) => { has.classList.toggle('open', o); key.setAttribute('aria-expanded', o); if (o) $$('.mega img').forEach((i) => (i.loading = 'eager')); };
-key.addEventListener('click', (e) => { e.stopPropagation(); open(!has.classList.contains('open') || has.dataset.h === '1'); has.dataset.h = ''; });
-has.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(() => { if (!has.classList.contains('open')) has.dataset.h = '1'; open(true); }, 90); } });
-has.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(() => open(false), 220); } });
-has.addEventListener('focusout', (e) => { if (!has.contains(e.relatedTarget)) open(false); });
-document.addEventListener('click', (e) => { if (!has.contains(e.target)) open(false); });
+// menus: open on hover with a mouse, on click with anything
+const menus = $$('.nav .has').map((has) => {
+  const key = $('button', has); let t;
+  const open = (o) => { if (o) menus.forEach((m) => m.has !== has && m.open(false)); has.classList.toggle('open', o); key.setAttribute('aria-expanded', o); if (o) $$('.mega img', has).forEach((i) => (i.loading = 'eager')); };
+  key.addEventListener('click', () => { open(!has.classList.contains('open') || has.dataset.h === '1'); has.dataset.h = ''; });
+  has.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(() => { if (!has.classList.contains('open')) has.dataset.h = '1'; open(true); }, 90); } });
+  has.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(() => open(false), 220); } });
+  has.addEventListener('focusout', (e) => { if (e.relatedTarget && !has.contains(e.relatedTarget)) open(false); });
+  if ($('[aria-current]', has)) has.classList.add('here');
+  return { has, key, open };
+});
+document.addEventListener('click', (e) => menus.forEach((m) => { if (!m.has.contains(e.target)) m.open(false); }));
+
+// search: the word list loads the first time someone looks
+const box = $('#srch'), q = $('#srch-q'), list = $('#srch-l'), note = $('#srch-n'); let idx;
+const esc = (s) => s.replace(/[&<>"]/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const at = (s, w) => { const e = w.replace(/[^\p{L}\p{N}]/gu, '\\$&'); return new RegExp('(^|[^\\p{L}\\p{N}])' + e + '(s|es)?($|[^\\p{L}\\p{N}])', 'u').test(s) ? 1 : s.includes(w) ? .3 : 0; }; // a whole word counts for more than a piece of one
+const look = () => {
+  const words = q.value.toLowerCase().split(/\s+/).filter((w) => w.length > 1); list.innerHTML = '';
+  if (!words.length) { note.textContent = 'Try “battery”, “bedroom”, “neighbors” or “price”.'; return; }
+  if (!idx) { note.textContent = 'Loading'; return; }
+  const re = new RegExp('(' + words.map((w) => w.replace(/[^\p{L}\p{N}]/gu, '\\$&')).join('|') + ')', 'gi');
+  const hits = idx.map((d) => { const h = d[1].toLowerCase(), t = d[3].toLowerCase(); let n = 0; for (const w of words) { const i = at(h, w) ** 2 * 9, k = at(t, w) * 2; if (!i && !k) return null; n += i + k; } return [n, d]; }).filter(Boolean).sort((a, b) => b[0] - a[0]).slice(0, 9);
+  list.innerHTML = hits.map(([, d]) => { const i = Math.max(0, Math.min(...words.map((w) => { const k = d[3].toLowerCase().indexOf(w); return k < 0 ? 1e9 : k; }))), s = i > 1e8 ? 0 : Math.max(0, d[3].lastIndexOf(' ', Math.max(0, i - 40))); const cut = d[3].slice(s, s + 130).trim(); return `<li><a href="${d[0]}"><b>${esc(d[1]).replace(re, '<mark>$1</mark>')}</b><span>${s ? '…' : ''}${esc(cut).replace(re, '<mark>$1</mark>')}${d[3].length > s + 130 ? '…' : ''}</span><small>${esc(d[2])}</small></a></li>`; }).join('');
+  note.textContent = hits.length ? '' : 'Nothing matches that. Try one plain word.';
+};
+const find = () => { drawer(false); menus.forEach((m) => m.open(false)); box.showModal(); q.select(); look(); if (!idx) fetch('/assets/js/search.json').then((r) => r.json()).then((d) => { idx = d; look(); }).catch(() => { note.textContent = 'Search did not load. The Help center has everything by topic.'; }); };
+$('.find').addEventListener('click', find); q.addEventListener('input', look);
+$('.srch-x').addEventListener('click', () => box.close()); box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('li a')) box.close(); });
+$('form', box).addEventListener('submit', (e) => { e.preventDefault(); const a = $('a', list); if (a) { box.close(); location.href = a.href; } });
+box.addEventListener('keydown', (e) => { if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; const a = $$('a', list), i = a.indexOf(document.activeElement); e.preventDefault(); const n = i + (e.key === 'ArrowDown' ? 1 : -1); n < 0 ? q.focus() : a[n] && a[n].focus(); });
+document.addEventListener('keydown', (e) => { if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !box.open) { e.preventDefault(); find(); } });
 
 const drawer = (o) => { body.classList.toggle('menu-open', o); menu.setAttribute('aria-expanded', o); };
 menu.addEventListener('click', () => drawer(!body.classList.contains('menu-open')));
 $$('.drawer a').forEach((a) => a.addEventListener('click', () => drawer(false)));
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (has.classList.contains('open')) { open(false); key.focus(); } if (body.classList.contains('menu-open')) { drawer(false); menu.focus(); } } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { menus.forEach((m) => { if (m.has.classList.contains('open')) { m.open(false); m.key.focus(); } }); if (body.classList.contains('menu-open')) { drawer(false); menu.focus(); } } });
 matchMedia('(min-width:1081px)').addEventListener('change', () => drawer(false));
 
 if (!reduce && 'IntersectionObserver' in window) {
