@@ -18,3 +18,4 @@
 @media (max-width:760px),(max-width:1100px) and (orientation:portrait){.how-hero{align-items:flex-end;min-height:88svh}.how-hero::after{background:linear-gradient(0deg,var(--ink) 0,rgba(6,8,12,.9) 33%,transparent 56%)}.how-hero>picture img{transform:none;object-position:56% 50%}.how-hero .in{padding-bottom:40px}}
 @media (max-width:760px){.setup{grid-template-columns:1fr}}
 @media (max-width:560px){.six{grid-template-columns:1fr;gap:28px}}
+@media (min-width:1101px){.how-hero{min-height:max(600px,min(84svh,48vw))}.how-hero>picture img{transform:none;object-position:50% 35%}}
