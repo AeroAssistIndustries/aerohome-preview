@@ -1,0 +1,98 @@
+---
+title: AeroHome | Home security with a patrol drone and an indoor robot
+desc: AeroHome guards your home with a patrol drone outside, a robot inside and AI that runs in your own house. American-owned and based in Arizona. Pilot homes in Phoenix and Dallas–Fort Worth.
+css: home sim
+js: home sim
+class: home
+---
+<section class="hero bleed" aria-label="AeroHome">
+<picture class="plate"><source media="(max-width:760px), (max-width:1100px) and (orientation:portrait)" type="image/avif" srcset="/assets/img/dusk-phone-810.avif 810w, /assets/img/dusk-phone-1260.avif 1260w, /assets/img/dusk-phone-1620.avif 1620w" sizes="max(100vw, 60vh)"><source type="image/avif" srcset="/assets/img/dusk-1280.avif 1280w, /assets/img/dusk-1920.avif 1920w, /assets/img/dusk-2560.avif 2560w, /assets/img/dusk-3840.avif 3840w" sizes="max(100vw, 178vh)"><img src="/assets/img/dusk-2560.jpg" alt="An Arizona desert home at dusk with its lights on, a lit pool, mountains and city lights behind." width="3840" height="2160" fetchpriority="high" decoding="async"></picture>
+<div class="air" id="air" aria-hidden="true"><picture><source media="(max-width:760px), (max-width:1100px) and (orientation:portrait)" type="image/avif" srcset="/assets/img/air-phone-720.avif 720w, /assets/img/air-phone-896.avif 896w" sizes="90vw"><source type="image/avif" srcset="/assets/img/air-900.avif 900w, /assets/img/air-1444.avif 1444w" sizes="42vw"><img src="/assets/img/air-1444.webp" alt="" width="1444" height="790" decoding="async"></picture><i class="strobe"></i><span class="hud num"><b>Sentinel 01</b><span id="hud">On patrol · 25 ft</span></span></div>
+<div class="wrap"><div class="say">
+<h1>Sleep well. <span class="g">We have the watch.</span></h1>
+<p class="lede">AeroHome guards your home with a patrol drone outside and a robot inside. They check what moves, work out what it is, and meet trouble at the fence while you stay in bed.</p>
+<div class="row">{{gold "/start" "{{CTA}}"}}<a class="btn btn-line" href="#alarm">Set off an alarm</a></div>
+</div>
+<ul class="creds">
+<li><!--#seal-american--><span><b>American-owned</b>Built for U.S. homes</span></li>
+<li><!--#seal-ndaa--><span><b>NDAA §848</b>Compliant hardware</span></li>
+<li><!--#seal-arizona--><span><b>Arizona</b>Headquartered here</span></li>
+</ul></div>
+</section>
+
+<section class="sec black alarm" id="alarm" aria-labelledby="alarm-h">
+<div class="wrap">
+<div class="alarm-top"><div class="head-row"><h2 id="alarm-h">Go ahead. Set off an alarm.</h2><p class="lede">Tap anywhere along the wall, or tap inside the house. You'll see what AeroHome does about it, second by second.</p></div>
+<div class="seg" role="group" aria-label="Choose what happens"><button type="button" data-run="person">Someone at the gate</button><button type="button" data-run="raccoon">A raccoon by the pool</button><button type="button" data-run="glass">Glass breaks inside</button></div></div>
+<div class="sim" id="sim">
+<div class="sim-view"><img class="sim-base" src="/assets/img/cut-1600.webp" srcset="/assets/img/cut-1000.webp 1000w, /assets/img/cut-1600.webp 1600w, /assets/img/cut-2400.webp 2400w" sizes="(max-width:1000px) 100vw, 64vw" alt="A home and its walled yard at night, seen from above with the roof lifted off." width="3200" height="2240" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas></div>
+<div class="sim-log"><div class="sim-now"><span class="hub" id="sim-win" aria-hidden="true"><!--#hub-icon--></span><div><b id="sim-state">All secure</b><span id="sim-sub">Sentinel is on its Post. Guardian is on its rounds.</span></div><time class="num" id="sim-clock">2:13:04 a.m.</time></div>
+<ol id="sim-steps" aria-live="polite"></ol></div>
+</div></div>
+</section>
+
+<section class="sec light" aria-labelledby="fam-h">
+<div class="wrap">
+<div class="head-row rise"><h2 id="fam-h">Four machines that work as one.</h2><p class="lede">Each one does a single job well. The Hub gets them talking, and it does its thinking inside your house.</p></div>
+<div class="fam">
+<a class="fam-a rise" href="/sentinel">{{pic "name":"st-sentinel","alt":"Sentinel, a dark graphite drone with four shrouded propellers and a camera under its nose","w":3200,"h":2000,"sizes":"(max-width:900px) 100vw, 62vw"}}<span><b>Sentinel</b>Flies your property line, day and night</span></a>
+<a class="fam-b rise" href="/guardian">{{pic "name":"st-guardian","alt":"Guardian, a sand-colored cloth-covered robot with a camera on a rising mast","w":2400,"h":2400,"sizes":"(max-width:900px) 100vw, 36vw"}}<span><b>Guardian</b>Checks the rooms, doors and windows</span></a>
+<a class="fam-c rise" href="/sentinel#post">{{pic "name":"st-post","alt":"The Post with its roof open and Sentinel inside","w":2880,"h":1800,"sizes":"(max-width:900px) 100vw, 48vw"}}<span><b>The Post</b>Shelters and charges Sentinel</span></a>
+<a class="fam-d rise" href="/hub">{{pic "name":"st-hub","alt":"The Hub, a small dark house shape with a glowing window","w":2400,"h":1600,"sizes":"(max-width:900px) 100vw, 48vw"}}<span><b>Hub</b>Decides what matters, on your shelf</span></a>
+</div></div>
+</section>
+
+<section class="night" id="night" aria-labelledby="night-h">
+<div class="night-pics">
+<figure class="on" data-t="6:41 p.m.">{{pic "name":"launch","alt":"Sentinel lifting off from the open Post on a patio at dusk","w":2880,"h":1800}}</figure>
+<figure data-t="10:30 p.m.">{{pic "name":"living","alt":"Guardian crossing a dark living room beside tall windows","w":2880,"h":1800}}</figure>
+<figure data-t="2:13 a.m.">{{pic "name":"gate","alt":"Sentinel lighting up an open side gate as someone walks away","w":2880,"h":1800}}</figure>
+<figure data-t="7:05 a.m.">{{pic "name":"dawn","alt":"Sentinel resting in the open Post in morning sun","w":2880,"h":1800}}</figure>
+</div>
+<div class="wrap">
+<h2 id="night-h">One night at your place.</h2>
+<div class="night-copy" aria-live="polite">
+<div class="on"><h3><span class="num">6:41 p.m.</span>First patrol</h3><p>The sun goes down, the Post opens, and Sentinel flies your property line. Three to six minutes later it's back and charging.</p></div>
+<div><h3><span class="num">10:30 p.m.</span>Goodnight sweep</h3><p>Guardian goes room to room and checks every door and window. You get one line back: everything is locked.</p></div>
+<div><h3><span class="num">2:13 a.m.</span>Someone tries the gate</h3><p>Sentinel is overhead in seconds with a light and a voice. AeroHome is built to end it right here, with nobody inside.</p></div>
+<div><h3><span class="num">7:05 a.m.</span>All clear</h3><p>Coffee's on and Sentinel is charged. If police want the video from last night, it's ready, and sharing it is up to you.</p></div>
+</div>
+<div class="night-dial"><label class="sr" for="dial">Time of night</label><input id="dial" type="range" min="0" max="3" step="0.01" value="0"><div class="night-marks">
+<button type="button" data-n="0">6:41 p.m.</button><button type="button" data-n="1">10:30 p.m.</button><button type="button" data-n="2">2:13 a.m.</button><button type="button" data-n="3">7:05 a.m.</button></div></div>
+</div>
+</section>
+
+<section class="sec light pure" aria-labelledby="why-h">
+<div class="wrap why">
+<h2 id="why-h" class="rise">The best break-in is the one that doesn't happen.</h2>
+<dl class="facts">
+<div class="rise"><dt class="d">48 seconds</dt><dd>That's how often a burglary was reported in the U.S. in 2025.</dd></div>
+<div class="rise"><dt class="d">17 in 100</dt><dd>Property crimes that police cleared in 2025. Stopping it beats solving it.</dd></div>
+<div class="rise"><dt class="d">6 in 10</dt><dd>Convicted burglars who told researchers they'd pick another target if they found an alarm.</dd></div>
+</dl>
+<p class="fine">Sources: FBI Uniform Crime Reporting, 2025 (193.6 burglaries per 100,000 people; 17.4% of property crimes cleared). University of North Carolina at Charlotte survey of 422 convicted burglars.</p>
+</div>
+</section>
+
+<section class="sec dark" aria-labelledby="plan-h">
+<div class="wrap">
+<div class="head-row rise"><h2 id="plan-h">Choose who answers at 2 a.m.</h2><p class="lede">The patrols are the same on every plan. What changes is who acts when they find something.</p></div>
+<div class="tiers">
+<a href="/plans#essential" class="rise"><h3>Essential</h3><p>You do. You get the alert and the live video, and you decide.</p><b class="d">$49<small>a month</small></b></a>
+<a href="/plans#plus" class="rise"><h3>Plus</h3><p>AeroHome does. Lights and voice go off by themselves and you stay in the loop.</p><b class="d">$89<small>a month</small></b></a>
+<a href="/plans#total" class="rise"><h3>Total</h3><p>A trained agent does, at any hour. They join the live video and speak to whoever's there.</p><b class="d">$149<small>a month</small></b></a>
+</div>
+<p class="under"><a class="lnk" href="/plans">Compare the plans</a> Kits start at $999.</p>
+</div>
+</section>
+
+<section class="close bleed shade" aria-labelledby="end-h">
+{{pic "name":"entry","alt":"The Hub glowing on a walnut console by the front door","w":2880,"h":1800}}
+<div class="wrap"><div class="in">
+<!--if founders--><h2 id="end-h">The first 2,000 homes get founders pricing.</h2>
+<p class="lede">Founders get the complete kit for $1,999 instead of $2,299, and a lower monthly rate for as long as they stay with us.</p><!--else--><h2 id="end-h">The pilot starts in Phoenix and Dallas–Fort Worth.</h2>
+<p class="lede">Joining the waitlist is free. You get priority installation, founder pricing and your first 60 days of the Total plan on us.</p><!--end-->
+<div class="zipc" id="zipc"><label for="zc">Is your home in a pilot area?</label><div class="zipc-r"><input id="zc" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP code" aria-describedby="zc-say">{{gold "/start" "{{CTA}}"}}</div><p class="zipc-say" id="zc-say" aria-live="polite"></p></div>
+</div></div>
+</section>
+<div class="pbar"><div><b>AeroHome</b><small>Phoenix and DFW pilot</small></div>{{gold "/start" "{{CTAS}}" "sm"}}</div>

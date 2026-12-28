@@ -1,0 +1,61 @@
+---
+title: <!--if founders-->Reserve AeroHome in three steps<!--else-->Join the AeroHome waitlist in three steps<!--end-->
+desc: Choose what AeroHome should cover, choose who answers, and tell us where to install it. You'll see the full cost as you go. Pilot homes in Phoenix and Dallas–Fort Worth.
+css: start
+js: start
+class: p-start
+---
+<section class="sec black st" id="start" data-nobar aria-labelledby="h">
+<div class="wrap">
+<div class="st-grid">
+<form class="st-form" id="start-form" novalidate data-endpoint="{{WAITLIST}}" data-links="{{LINKS}}">
+<h1 id="h"><!--if founders-->Reserve yours in three steps.<!--else-->Join the waitlist in three steps.<!--end--></h1>
+
+<fieldset class="st-step"><legend><i aria-hidden="true">1</i>What should it cover?</legend>
+<div class="opts kit-o">
+<label class="opt"><input type="radio" name="kit" value="guardian">{{pic "name":"st-guardian-wide","alt":"","w":1600,"h":1000,"sizes":"260px","lazy":false}}<span><b>Inside</b>Guardian Kit</span><em>$999</em></label>
+<label class="opt"><input type="radio" name="kit" value="sentinel">{{pic "name":"st-sentinel","alt":"","w":1600,"h":1000,"sizes":"260px","lazy":false}}<span><b>Outside</b>Sentinel Kit</span><em>$1,499</em></label>
+<label class="opt"><input type="radio" name="kit" value="complete">{{pic "name":"st-family-card","alt":"","w":1600,"h":1000,"sizes":"260px","lazy":false}}<span><b>Both</b>AeroHome Complete</span><em><!--if founders-->$1,999<!--else-->$2,299<!--end--></em></label>
+</div></fieldset>
+
+<fieldset class="st-step"><legend><i aria-hidden="true">2</i>Who should answer at 2 a.m.?</legend>
+<div class="opts plan-o">
+<label class="opt"><input type="radio" name="plan" value="essential"><span><b>You</b>You get the alert and live video, and you decide. Essential plan.</span><em><!--if founders-->$39<!--else-->$49<!--end--> a month</em></label>
+<label class="opt"><input type="radio" name="plan" value="plus"><span><b>AeroHome</b>Light and voice go off by themselves. Plus plan.</span><em><!--if founders-->$69<!--else-->$89<!--end--> a month</em></label>
+<label class="opt"><input type="radio" name="plan" value="total"><span><b>A trained agent</b>They join the live video when it matters, at any hour. Total plan.</span><em><!--if founders-->$119<!--else-->$149<!--end--> a month</em></label>
+</div></fieldset>
+
+<fieldset class="st-step"><legend><i aria-hidden="true">3</i>Where should we set it up?</legend>
+<div class="fields">
+<div class="f f-zip" data-f="zip"><label for="f-zip">ZIP code</label><input id="f-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required aria-describedby="zip-say"><p class="f-say" id="zip-say" aria-live="polite"></p></div>
+<div class="f" data-f="name"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="name-say"><p class="f-say" id="name-say"></p></div>
+<div class="f" data-f="email"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="email-say"><p class="f-say" id="email-say"></p></div>
+<div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+</div>
+<p class="st-err" id="st-err" role="alert" tabindex="-1" hidden></p>
+<button class="btn btn-gold st-go" type="submit"><span id="go-t"><!--if founders-->Reserve for $499<!--else-->Join the waitlist<!--end--></span>{{plate}}</button>
+<p class="fine" id="go-n"><!--if founders-->Secure checkout by Square. Your deposit is fully refundable until we install. See the <a class="lnk" href="/plans#founders">founders terms</a> and our <a class="lnk" href="/privacy">Privacy Policy</a>.<!--else-->Free, with nothing to pay and no commitment to buy. See our <a class="lnk" href="/privacy">Privacy Policy</a>.<!--end--></p>
+</fieldset>
+</form>
+
+<aside class="sum" id="sum" aria-label="Your setup">
+<div class="sum-pic"><!--kit pictures, one at a time-->
+<div data-kit="complete" class="on">{{pic "name":"st-family-card","alt":"","w":1600,"h":1000,"sizes":"(max-width:1000px) 100vw, 40vw","lazy":false}}</div>
+<div data-kit="guardian">{{pic "name":"st-guardian-wide","alt":"","w":2400,"h":1500,"sizes":"(max-width:1000px) 100vw, 40vw"}}</div>
+<div data-kit="sentinel">{{pic "name":"st-sentinel","alt":"","w":3200,"h":2000,"sizes":"(max-width:1000px) 100vw, 40vw"}}</div></div>
+<div class="sum-in"><h2 id="sum-t">Your setup</h2>
+<p class="sum-hint" id="sum-hint">Pick what to cover and who answers, and the cost adds up here. Not sure yet? Skip to step 3. You can decide later.</p>
+<dl id="sum-l" hidden></dl>
+<ul class="perks"><!--if founders--><li>{{check}}Founders pricing for the first 2,000 homes</li><li>{{check}}Deposit refundable until we install</li><li>{{check}}Install aimed within 90 days</li><!--else--><li>{{check}}Priority installation</li><li>{{check}}Founder pricing</li><li>{{check}}60 days of the Total plan, free</li><!--end--></ul></div>
+</aside>
+</div>
+
+<div class="ok" id="ok" hidden tabindex="-1" aria-labelledby="ok-h">
+<span class="hub"><!--#hub-icon--></span>
+<h2 class="h1" id="ok-h">You're on the list.</h2>
+<p class="lede" id="ok-p"></p>
+<p class="ok-pre" id="ok-pre" hidden>This is the preview, so nothing was sent.</p>
+<div class="row"><button type="button" class="btn btn-line" id="share">Tell a neighbor</button><a class="btn btn-line" href="/#alarm">Set off an alarm</a></div>
+</div>
+</div>
+</section>

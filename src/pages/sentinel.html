@@ -1,0 +1,88 @@
+---
+title: Sentinel, the AeroHome patrol drone
+desc: Sentinel flies your property line day and night with 4K and thermal cameras, a spotlight and two-way audio. It lives in the Post, a weatherproof dock that opens in your yard.
+css: product inside size close
+js: product see inside size
+---
+<section class="p-hero p-sent bleed" aria-labelledby="h">
+{{pic "name":"st-sentinel","alt":"Sentinel, a graphite patrol drone with four shrouded propellers, a camera drum under its nose and a thin gold line around its body","w":3200,"h":2000,"prio":true}}
+<div class="wrap"><div class="in"><h1 id="h">Sentinel</h1><p class="lede">The patrol drone. It lives in your yard, knows where your property ends, and can be over any corner of it in seconds.</p><div class="row">{{gold "/start?kit=sentinel" "{{CTA}}"}}<a class="btn btn-line" href="#look">Look it over in 3D</a></div></div>
+<dl class="keys"><div><dt>Camera</dt><dd>4K and thermal, 8× zoom</dd></div><div><dt>Spotlight</dt><dd>1,200 lumens</dd></div><div><dt>Full patrol</dt><dd>3 to 6 minutes</dd></div><div><dt>Charging</dt><dd>By itself, on the Post</dd></div></dl></div>
+</section>
+
+<section class="sec black" id="look" aria-labelledby="look-h">
+<div class="wrap">
+<div class="v-top"><div class="head-row"><h2 id="look-h">Pick it up. Turn it over.</h2><p class="lede">Drag to look around. Tap a point to see what it's for.</p></div>
+<div class="seg" role="group" aria-label="Sentinel controls"><button type="button" data-do="fly" aria-pressed="false">Spin it up</button><button type="button" data-do="apart" aria-pressed="false">Take it apart</button><button type="button" data-do="lamp" aria-pressed="true">Lights</button></div></div>
+<div class="viewer" data-model="sentinel" data-still="st-sentinel"><canvas role="img" aria-label="Sentinel in 3D. Drag to turn it, or use the arrow keys." tabindex="0"></canvas><div class="pins"></div><div class="pin-card" aria-live="polite" hidden><b></b><p></p></div><p class="v-wait">Loading the 3D model</p></div>
+</div>
+</section>
+
+<section class="sec black" id="close-up" aria-labelledby="close-up-h">
+<div class="wrap"><div class="head-row"><h2 id="close-up-h">Now look closer.</h2><p class="lede">Carbon, metal and glass, at arm’s length.</p></div>
+<div class="cu ">
+<figure>{{pic "name":"m-duct","alt":"Close view of a propeller inside its duct, with a carbon-weave rim and gold blade tips","w":2400,"h":1800,"sizes":"(max-width:760px) 100vw, 60vw"}}<figcaption>Each propeller spins inside its own duct, behind a carbon rim.</figcaption></figure>
+<figure>{{pic "name":"m-eye","alt":"Close view of the camera drum under the nose: thermal camera, 4K camera and a seven-LED light","w":2400,"h":1800,"sizes":"(max-width:760px) 100vw, 40vw"}}<figcaption>Thermal camera, 4K camera and spotlight, on one steady mount.</figcaption></figure>
+<figure>{{pic "name":"m-deck","alt":"Close view of the carbon service cover on the deck, with its gold latch","w":2400,"h":1800,"sizes":"(max-width:760px) 100vw, 40vw"}}<figcaption>One latch opens the service cover.</figcaption></figure>
+</div><p class="cu-more"><a class="lnk" href="/gallery">See every picture</a></p></div>
+</section>
+
+<section class="sec light pure" id="inside" aria-labelledby="inside-h">
+<div class="wrap"><div class="head-row"><h2 id="inside-h">What you’d find inside.</h2><p class="lede">Pulled apart in the order it’s built. Tap a number.</p></div>
+{{inside "pins":"x-sentinel","alt":"Sentinel taken apart: rings, shells, battery, computer, propellers and camera floating one above the other","w":2700,"h":3240,"parts":[[2, "Carbon inlet rings", "They guide the air in and take the knocks."], [3, "Upper shell", "With the visor. Two cameras behind it see in depth."], [4, "Battery", "About ten minutes in the air. A patrol needs three to six."], [6, "Flight computer", "It flies and it recognizes people, on board."], [7, "Propellers", "Large and slow, to keep the noise down."], [9, "Motor control", "Reads each motor’s speed many times a second."], [11, "Lower shell and legs", "The feet are the charging contacts."], [12, "Camera drum", "4K, thermal and the spotlight, on one steady mount."]]
+}}</div>
+</section>
+
+<section class="sec dark" id="sees" aria-labelledby="sees-h">
+<div class="wrap">
+<div class="see" id="see">
+<div class="see-side"><h2 id="sees-h">See what Sentinel sees.</h2><p class="lede">It's 2:13 a.m. and you're 25 feet above the side yard. Somebody's out there. Find them.</p>
+<div class="see-ctl"><div><span class="lab" id="lens-l">Camera</span><div class="seg" role="group" aria-labelledby="lens-l"><button type="button" data-lens="pov" aria-pressed="true">Night color</button><button type="button" data-lens="heat" aria-pressed="false">Thermal</button><button type="button" data-lens="iron" aria-pressed="false">Thermal color</button></div></div>
+<div><label class="lab" for="zoom">Zoom <output id="zoom-o" class="num">1×</output></label><input id="zoom" type="range" min="0" max="1" step="0.005" value="0" aria-valuetext="1 times"></div></div>
+<p class="see-say" aria-live="polite"><b></b><span></span></p></div>
+<div class="see-view"><div class="see-pics"></div><div class="see-tags" aria-hidden="true"></div><div class="see-hud num" aria-hidden="true"><span>SENTINEL 01</span><span id="hud-t">2:13:19 a.m.</span><span id="hud-a">25 ft</span><span id="hud-z">1.0×</span></div></div>
+</div></div>
+</section>
+
+<script type="application/json" id="see-map">{"steps": [[0.3128, 0.4106, 0.3429], [0.5, 0.5, 0.3684]], "person": [[0.3145, 0.373, 0.0499, 0.0526], [0.516, 0.3979, 0.1395, 0.1468], [0.5436, 0.223, 0.3786, 0.3985]], "raccoon": [[0.5733, 0.552, 0.0471, 0.0332], [1.2308, 1.1342, 0.1483, 0.1047], [2.4835, 2.2215, 0.4025, 0.2841]], "car": [[0.414, 0.1988, 0.1594, 0.0848], [0.8435, -0.026, 0.4571, 0.2432], [1.4324, -0.9277, 1.2408, 0.66]]}</script>
+<section class="post bleed" id="post" aria-labelledby="post-h">
+{{pic "name":"launch","alt":"Sentinel rising from the open Post on a patio at dusk","w":2880,"h":1800}}
+<div class="wrap"><div class="in"><h2 id="post-h">Its house is called the Post.</h2><p class="lede">A small weatherproof dock that sits on your patio or in the yard. The roof splits down the middle, Sentinel lifts straight out, and the Post charges it between patrols.</p></div></div>
+</section>
+<section class="sec black post-3d" aria-label="The Post in 3D">
+<div class="wrap"><div class="viewer short" data-model="post" data-still="st-post"><canvas role="img" aria-label="The Post in 3D. Drag to turn it, or use the arrow keys." tabindex="0"></canvas><p class="v-wait">Loading the 3D model</p></div>
+<div class="slide"><label for="roof">Open the roof</label><input id="roof" type="range" min="0" max="1" step="0.01" value="0.1" data-drive="roof"></div></div>
+</section>
+
+<section class="sec black" id="post-close" aria-labelledby="post-close-h">
+<div class="wrap"><div class="head-row"><h2 id="post-close-h">Sealed against the weather.</h2><p class="lede">A rubber seal runs all the way round the rim, so rain stays out when the roof shuts.</p></div>
+<div class="cu one">
+<figure>{{pic "name":"m-roof","alt":"Close view of the open Post with Sentinel docked inside and the seal round the rim","w":2400,"h":1800,"sizes":"(max-width:760px) 100vw, 100vw"}}<figcaption>Sentinel, parked and charging.</figcaption></figure>
+</div></div>
+</section>
+
+<section class="sec light pure" id="post-inside" aria-labelledby="post-inside-h">
+<div class="wrap"><div class="head-row"><h2 id="post-inside-h">A small, well-built house.</h2><p class="lede">Dry upstairs, busy downstairs.</p></div>
+{{inside "pins":"x-post","alt":"The Post taken apart: roof, Sentinel, landing pad, walls and the electronics bay","w":2700,"h":3240,"parts":[[1, "Roof", "Two insulated halves. The motors can open it on battery."], [4, "Charging contacts", "Sentinel lands on them. No cable, no plug."], [3, "Landing pad", "The gold ring is what Sentinel aims for."], [6, "Walls", "Two skins with foam between, for July and for January."], [8, "Charger", "Tops up a patrol in 10 to 20 minutes."], [9, "Backup battery", "Brings Sentinel home when the power is out."], [11, "Heater and fan", "Keeps the battery at a temperature it likes."], [12, "Anchored base", "Bolted down at all four corners."]]
+}}</div>
+</section>
+
+<section class="sec light" id="line" aria-labelledby="line-h">
+<div class="wrap split">
+<div><h2 id="line-h">It minds its own yard.</h2><p class="lede">Sentinel's flight area is traced from your county parcel record, and it stays 10 feet inside the line. Anything the camera catches past your wall is blurred before it's saved.</p><p class="hint">Drag the handle to compare.</p></div>
+<div class="wipe" id="wipe">{{pic "name":"pov-1","alt":"The side yard from above with the neighbor's house and street in view","w":2400,"h":1500,"sizes":"(max-width:900px) 100vw, 58vw"}}<div class="wipe-b">{{pic "name":"pov-private","alt":"The same view with everything beyond the property wall blurred","w":2400,"h":1500,"sizes":"(max-width:900px) 100vw, 58vw"}}</div><label class="sr" for="wipe-r">Compare raw view and saved view</label><input id="wipe-r" type="range" min="0" max="100" value="24"><span class="wl">Saved</span><span class="wr">Raw view</span></div>
+</div>
+</section>
+
+<section class="sec light pure" aria-labelledby="spec-h">
+<div class="wrap split hi">
+<div class="spec-l"><h2 id="spec-h">The details</h2>{{size sentinel}}</div>
+<div><dl class="specs"><div><dt>Imaging</dt><dd>Stabilized 4K camera and thermal night vision, 8× zoom</dd></div><div><dt>Light and sound</dt><dd>1,200-lumen spotlight, speaker and microphone for two-way talk</dd></div><div><dt>Patrol</dt><dd>3 to 6 minutes for a full property line, on a schedule, on a sensor or when you ask</dd></div><div><dt>Flight</dt><dd>Autonomous and geofenced to your property</dd></div><div><dt>Propellers</dt><dd>Four, each inside its own guard</dd></div><div><dt>Dock</dt><dd>The Post: weatherproof, opens on its own, charges between flights</dd></div><div><dt>Dock size</dt><dd>27.9 × 27.6 × 13.3 in and 36 lb. With the roof open it needs 46 in side to side.</dd></div><div><dt>Rules</dt><dd>Broadcasts Remote ID and is built to fly under FAA rules. We secure any FAA approval your home needs before the first flight.</dd></div><div><dt>Supply chain</dt><dd>NDAA §848-compliant hardware</dd></div></dl><p class="hint"><a class="lnk" href="/assets/docs/aerohome-sheet.pdf" target="_blank" rel="noopener">Print the one-page sheet</a></p></div>
+</div>
+</section>
+
+<section class="close bleed shade" aria-labelledby="end-h">
+{{pic "name":"dawn","alt":"Sentinel resting in the open Post in the morning sun","w":2880,"h":1800}}
+<div class="wrap"><div class="in"><h2 id="end-h">Give your yard a night watch.</h2><p class="lede">The Sentinel Kit comes with the drone, the Post and the Hub for $1,499.</p><div class="row">{{gold "/start?kit=sentinel" "{{CTA}}"}}<a class="btn btn-line" href="/guardian">Meet Guardian</a></div></div></div>
+</section>
+<div class="pbar"><div><b>Sentinel Kit</b><small>$1,499</small></div>{{gold "/start?kit=sentinel" "{{CTAS}}" "sm"}}</div>

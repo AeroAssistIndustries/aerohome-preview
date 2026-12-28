@@ -6,6 +6,7 @@
     "@fontsource-variable/ibm-plex-sans": "^5.0.0",
     "@fontsource-variable/oxanium": "^5.0.0",
     "@fontsource/ibm-plex-mono": "^5.0.0",
+    "@gltf-transform/cli": "^4.5.1",
     "esbuild": "^0.25.0",
     "three": "0.170.0"
   }

@@ -1,0 +1,7 @@
+.doc .wrap{max-width:calc(760px + var(--pad)*2)}
+.doc h1{font-size:clamp(1.9rem,1.3rem + 1.8vw,2.8rem)}
+.doc .meta{color:var(--mute-t);margin:12px 0 34px}
+.doc h2{font-size:1.24rem;font-weight:600;margin:38px 0 10px}
+.doc p,.doc li{color:var(--soft-t)}.doc p+p{margin-top:12px}
+.doc ul{list-style:disc;padding-left:22px;margin:10px 0 14px;display:grid;gap:6px}
+.doc a{color:var(--ink-t);font-weight:600;text-decoration:underline;text-decoration-color:#b98a34;text-underline-offset:.22em}

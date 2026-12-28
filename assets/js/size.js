@@ -1,0 +1,1 @@
+(()=>{var s=[...document.querySelectorAll("[data-size]")],c=e=>s.forEach(a=>{a.querySelectorAll("[data-in]").forEach(t=>t.textContent=t.dataset[e]),a.querySelectorAll("[data-u]").forEach(t=>{let o=t.dataset.u===e;t.classList.toggle("on",o),t.setAttribute("aria-pressed",o)})});s.forEach(e=>e.addEventListener("click",a=>{let t=a.target.closest("[data-u]");t&&c(t.dataset.u)}));})();

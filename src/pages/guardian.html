@@ -1,0 +1,73 @@
+---
+title: Guardian, the AeroHome indoor robot
+desc: Guardian goes room to room, checks every door and window, listens for smoke alarms and breaking glass, and has a physical cover over its camera. Bedrooms are off-limits unless you say so.
+css: product rooms inside size close
+js: product rooms inside size
+---
+<section class="p-hero p-guard bleed" aria-labelledby="h">
+{{pic "name":"st-guardian","alt":"Guardian, a sand-colored cloth-covered robot with a black glass face, a warm window light and a camera on a rising mast","w":2400,"h":2400,"prio":true}}
+<div class="wrap"><div class="in"><h1 id="h">Guardian</h1><p class="lede">The robot inside. It goes room to room at bedtime, checks every door and window, and goes to look when something sounds wrong.</p><div class="row">{{gold "/start?kit=guardian" "{{CTA}}"}}<a class="btn btn-line" href="#look">Look it over in 3D</a></div></div>
+<dl class="keys"><div><dt>Camera</dt><dd>On a mast that rises</dd></div><div><dt>Listens for</dt><dd>Smoke alarms, breaking glass</dd></div><div><dt>Talks</dt><dd>Two-way video</dd></div><div><dt>Bedrooms</dt><dd>Off-limits by default</dd></div></dl></div>
+</section>
+
+<section class="sec black" id="look" aria-labelledby="look-h">
+<div class="wrap">
+<div class="v-top"><div class="head-row"><h2 id="look-h">Made to live in a living room.</h2><p class="lede">It's wrapped in cloth, it rolls on rubber, and it stands about as tall as a side table until it needs to see more.</p></div>
+<div class="seg" role="group" aria-label="Guardian controls"><button type="button" data-do="shutter" aria-pressed="false">Close the camera cover</button></div></div>
+<div class="viewer" data-model="guardian" data-still="st-guardian-wide"><canvas role="img" aria-label="Guardian in 3D. Drag to turn it, or use the arrow keys." tabindex="0"></canvas><div class="pins"></div><div class="pin-card" aria-live="polite" hidden><b></b><p></p></div><p class="v-wait">Loading the 3D model</p></div>
+<div class="slide"><label for="mast">Raise the mast</label><input id="mast" type="range" min="0" max="1" step="0.01" value="0.55" data-drive="mast"></div>
+</div>
+</section>
+
+<section class="post cover bleed" aria-labelledby="cover-h">
+{{pic "name":"st-shutter","alt":"Guardian's camera with its gold cover drawn halfway over the lens","w":2400,"h":1500}}
+<div class="wrap"><div class="in"><h2 id="cover-h">When it's closed, it can't see.</h2><p class="lede">The gold cover slides down over the lenses. It's a physical cover, not a setting, and you can tell from across the room.</p></div></div>
+</section>
+
+<section class="sec black" id="close-up" aria-labelledby="close-up-h">
+<div class="wrap"><div class="head-row"><h2 id="close-up-h">Now look closer.</h2><p class="lede">Cloth, glass and one gold cover.</p></div>
+<div class="cu two">
+<figure>{{pic "name":"m-cloth","alt":"Close view of Guardian’s knit cloth and black glass face with its lit window","w":2400,"h":1800,"sizes":"(max-width:760px) 100vw, 50vw"}}<figcaption>Knit cloth all the way round, and the same lit window as the Hub.</figcaption></figure>
+<figure>{{pic "name":"m-head","alt":"Close view of Guardian’s camera with the gold cover halfway down","w":2400,"h":1800,"sizes":"(max-width:760px) 100vw, 50vw"}}<figcaption>The camera cover, halfway down.</figcaption></figure>
+</div><p class="cu-more"><a class="lnk" href="/gallery">See every picture</a></p></div>
+</section>
+
+<section class="sec light pure" id="inside" aria-labelledby="inside-h">
+<div class="wrap"><div class="head-row"><h2 id="inside-h">Under the cloth.</h2><p class="lede">A steady aluminum frame, with the weight at the bottom.</p></div>
+{{inside "pins":"x-guardian","alt":"Guardian taken apart: camera head, mast, crown, cloth body, frame, wheels and base","w":2700,"h":3060,"parts":[[1, "Camera head", "The gold cover rolls down over the lenses."], [2, "Mast", "Rises to about three and a half feet to look over the couch."], [4, "Cloth body", "Woven cloth over a rigid shell."], [7, "Computer", "Knows the map, and which rooms are off-limits."], [8, "Battery", "Sits low, so it’s hard to tip."], [9, "Loudspeaker and siren", "For a quiet hello or a very loud one."], [11, "Rubber wheels", "Easy on wood floors."], [12, "Base", "The dark slot is how it sees chair legs and toys."]]
+}}</div>
+</section>
+
+<section class="sec black" id="rooms" aria-labelledby="rooms-h">
+<div class="wrap rooms">
+<div class="rooms-side"><h2 id="rooms-h">You decide where it goes.</h2><p class="lede">Tap a room to make it off-limits or let Guardian in. Bedrooms start off-limits. The rule is kept on Guardian itself, not in the cloud.</p>
+<ul class="rooms-list" id="rooms-list"></ul><p class="rooms-say" id="rooms-say" aria-live="polite"></p></div>
+<div class="sim-view" id="rooms-view"><img class="sim-base" src="/assets/img/cut-1600.webp" srcset="/assets/img/cut-1000.webp 1000w, /assets/img/cut-1600.webp 1600w, /assets/img/cut-2400.webp 2400w" sizes="(max-width:1000px) 150vw, 100vw" alt="The inside of a home seen from above with the roof lifted off" width="3200" height="2240" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas></div>
+</div>
+</section>
+
+<section class="sec light" id="home" aria-labelledby="home-h">
+<div class="wrap">
+<div class="head-row rise"><h2 id="home-h">Most nights nothing happens. It still earns its keep.</h2><p class="lede">Break-ins are rare. Wondering about the people and pets at home is daily.</p></div>
+<div class="days">
+<article class="rise"><p class="note"><time>3:30 p.m.</time><b>Kids are home. Front door locked.</b></p><h3>Arrival check</h3><p>A short clip and a locked-door check the moment they're in from school.</p></article>
+<article class="rise"><p class="note"><time>5:45 p.m.</time><b>Dog found in the living room. Say hi?</b></p><h3>Pet check-in</h3><p>Find the dog, see what the cat knocked over, and say hello out loud.</p></article>
+<article class="rise"><p class="note"><time>7:30 p.m.</time><b>Mom's evening is on track.</b></p><h3>Elder Watch</h3><p>Gentle check-ins on a parent's routine, and a video visit if something seems off.</p></article>
+<article class="rise"><p class="note"><time>10:30 p.m.</time><b>Every door and window is locked.</b></p><h3>Goodnight sweep</h3><p>The last round of the day, reported to you in one line.</p></article>
+</div>
+<p class="fine under">Arrival checks, pet check-ins and Elder Watch come with the Plus and Total plans.</p>
+</div>
+</section>
+
+<section class="sec light pure" aria-labelledby="spec-h">
+<div class="wrap split hi">
+<div class="spec-l"><h2 id="spec-h">The details</h2>{{size guardian}}</div>
+<div><dl class="specs"><div><dt>Getting around</dt><dd>Finds its own way room to room and returns to charge by itself</dd></div><div><dt>Seeing</dt><dd>Camera on a rising mast, with a physical cover</dd></div><div><dt>Hearing</dt><dd>Listens for smoke alarms and breaking glass</dd></div><div><dt>Responding</dt><dd>Two-way video, siren and strobe</dd></div><div><dt>Privacy</dt><dd>Bedrooms off-limits by default, enforced on the robot</dd></div><div><dt>Works with</dt><dd>The Hub, and the door and window sensors you already have</dd></div></dl><p class="hint"><a class="lnk" href="/assets/docs/aerohome-sheet.pdf" target="_blank" rel="noopener">Print the one-page sheet</a></p></div>
+</div>
+</section>
+
+<section class="close bleed shade" aria-labelledby="end-h">
+{{pic "name":"living","alt":"Guardian crossing a dark living room at night","w":2880,"h":1800}}
+<div class="wrap"><div class="in"><h2 id="end-h">Let someone else check the back door.</h2><p class="lede">The Guardian Kit comes with the robot and the Hub for $999.</p><div class="row">{{gold "/start?kit=guardian" "{{CTA}}"}}<a class="btn btn-line" href="/hub">See the Hub and app</a></div></div></div>
+</section>
+<div class="pbar"><div><b>Guardian Kit</b><small>$999</small></div>{{gold "/start?kit=guardian" "{{CTAS}}" "sm"}}</div>

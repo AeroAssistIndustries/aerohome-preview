@@ -1,0 +1,12 @@
+.cu{display:grid;grid-template-columns:3fr 2fr;grid-template-rows:1fr 1fr;gap:clamp(18px,1.8vw,30px) clamp(8px,1vw,18px);margin-inline:calc(var(--pad)*-.7)}
+.cu figure{margin:0;display:flex;flex-direction:column;min-height:0}
+.cu picture{flex:1;min-height:0;position:relative;overflow:hidden;background:#0a0c10;aspect-ratio:4/3}
+.cu img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cu figure:first-child{grid-row:span 2}
+.cu:not(.one):not(.two) figure:not(:first-child) picture{aspect-ratio:auto}
+.cu.one,.cu.two{grid-template-rows:auto}.cu.one{grid-template-columns:1fr}.cu.two{grid-template-columns:1fr 1fr}.cu.one figure:first-child,.cu.two figure:first-child{grid-row:auto}
+.cu.one picture{aspect-ratio:21/10}
+.cu figcaption{padding:12px calc(var(--pad)*.7) 0 0;color:#dfe3ea;font:500 clamp(1rem,.9rem + .3vw,1.14rem)/1.4 var(--disp)}
+.cu-more{margin-top:24px}
+@media (max-width:760px){.cu,.cu.two{grid-template-columns:1fr;grid-template-rows:auto;margin-inline:calc(var(--pad)*-1)}.cu figure:first-child{grid-row:auto}.cu picture,.cu.one picture,.cu:not(.one):not(.two) figure:not(:first-child) picture{aspect-ratio:4/3}.cu figcaption{padding-inline:var(--pad)}}
+.cu figure:nth-child(2) img[src*="/m-eye"]{object-position:50% 84%}
