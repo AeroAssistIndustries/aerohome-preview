@@ -58,3 +58,12 @@ if (bar) { const seen = new Set(), io = new IntersectionObserver((es) => { es.fo
 // old one-page addresses still land in the right place
 const moved = { waitlist: 'start', founders: 'start', build: 'start', finder: 'start', system: 'sentinel', app: 'hub#app', family: 'guardian#home', plans: 'plans', privacy: 'trust', faq: 'faq', how: 'how-it-works' };
 if (location.pathname.replace(/index\.html$/, '').endsWith('/') && moved[location.hash.slice(1)]) location.replace('/' + moved[location.hash.slice(1)]);
+
+// ---- short films: play once when seen, hold the last frame
+document.querySelectorAll('[data-film]').forEach((f) => {
+  const v = f.querySelector('video'), b = f.querySelector('button'), still = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData); let begun = false;
+  const go = () => { begun = true; if (v.ended) v.currentTime = 0; const p = v.play(); if (p) p.catch(() => mark()); };
+  const mark = () => { const on = !v.paused && !v.ended; f.dataset.on = on; b.querySelector('span').textContent = on ? 'Pause' : v.ended ? 'Play again' : 'Play'; };
+  b.addEventListener('click', () => (!v.paused && !v.ended ? v.pause() : go())); ['play', 'pause', 'ended'].forEach((e) => v.addEventListener(e, mark)); mark();
+  if (!still) new IntersectionObserver((e) => { if (e[0].isIntersecting && !begun) go(); else if (!e[0].isIntersecting && !v.paused) { v.pause(); begun = false; } }, { threshold: 0.45 }).observe(f);
+});
