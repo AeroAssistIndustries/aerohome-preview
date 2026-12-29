@@ -104,3 +104,18 @@
 .zipc input:focus{outline:2px solid var(--gold-hi);outline-offset:1px;border-color:transparent}
 .zipc-say{min-height:1.5em;font-size:.98rem;color:var(--soft)}.zipc-say.yes{color:var(--gold-hi)}
 @media (max-width:520px){.zipc input{flex:1 1 100%;width:auto}.zipc .btn{flex:1 1 100%;justify-content:space-between}}
+
+/* people */
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.1vw,18px)}
+.who a{position:relative;display:block;overflow:hidden;aspect-ratio:3/4.4;text-decoration:none;color:#fff;isolation:isolate;background:#0a0c10}
+.who img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}.who a:hover img{transform:scale(1.04)}
+.who span{position:absolute;inset:auto 0 0;padding:110px clamp(16px,1.5vw,24px) clamp(18px,1.6vw,26px);background:linear-gradient(0deg,rgba(4,5,8,.94) 30%,transparent);color:#d5dae3;font-size:.98rem;line-height:1.5}
+.who b{display:block;font:500 clamp(1.15rem,1rem + .6vw,1.5rem)/1.25 var(--disp);color:#fff;margin-bottom:6px}
+.who a:nth-child(1) img{object-position:42% 50%}.who a:nth-child(2) img{object-position:64% 50%}.who a:nth-child(3) img{object-position:53% 50%}.who a:nth-child(4) img{object-position:62% 50%}
+@media (max-width:1000px){.who{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}.who a{flex:0 0 min(78vw,330px);scroll-snap-align:start}}
+
+/* family, captions under the pictures */
+.fam.cap{row-gap:clamp(26px,3vw,44px)}.fam.cap a{background:none;color:var(--ink-t);aspect-ratio:auto;overflow:visible;display:flex;flex-direction:column}
+.fam.cap picture{display:block;overflow:hidden;flex:1;min-height:0}.fam.cap .fam-a picture{aspect-ratio:16/10;flex:none}.fam.cap .fam-b picture{position:relative}.fam.cap .fam-b img{position:absolute;inset:0;object-position:62% 50%}.fam.cap .fam-c picture,.fam.cap .fam-d picture{aspect-ratio:16/9.6}
+.fam.cap span{position:static;padding:16px 0 0;background:none;color:var(--soft-t)}.fam.cap b{color:var(--ink-t)}.fam.cap a:hover img{filter:none}
+@media (max-width:900px){.fam.cap .fam-b picture{aspect-ratio:4/4.4;flex:none}}

@@ -2,7 +2,7 @@
 .p-hero{min-height:min(calc(100svh - var(--head) - 36px),980px);display:flex;background:#06070a}
 .p-hero>picture img{object-position:62% 50%}
 .p-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,6,9,.88) 0,rgba(5,6,9,.5) 30%,transparent 56%),linear-gradient(0deg,#06080c 0,rgba(6,8,12,.55) 16%,transparent 34%)}
-@media (min-width:1101px),(min-width:761px) and (orientation:landscape){.p-sent>picture{left:20%;right:-5%;top:-2%;-webkit-mask:linear-gradient(90deg,transparent 1%,#000 24%);mask:linear-gradient(90deg,transparent 1%,#000 24%)}}
+@media (min-width:1101px),(min-width:761px) and (orientation:landscape){.p-sent>picture{left:30%;right:-6%;top:-2%;-webkit-mask:linear-gradient(90deg,transparent 1%,#000 24%);mask:linear-gradient(90deg,transparent 1%,#000 24%)}}
 .p-hero .wrap{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding-block:clamp(48px,11vh,130px) clamp(26px,4vh,44px)}
 .p-hero .in{display:grid;gap:20px;max-width:30rem}
 .p-hero h1{font-size:clamp(2.3rem,1.4rem + 3.4vw,4.1rem)}

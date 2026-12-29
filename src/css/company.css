@@ -110,3 +110,5 @@
 .gd-src{margin-top:54px;padding-top:20px;border-top:1px solid #8b93a1;font-size:.95rem}.gd-src h2{font-size:1.1rem!important;margin:0 0 8px!important}.gd-src li{border:0!important;padding:5px 0}
 @media (max-width:900px){.gd-l,.gd{grid-template-columns:1fr}.gd nav{position:static}}
 .go li{display:grid}.go li a{height:100%}
+
+.areas>div>picture img{width:100%;aspect-ratio:16/8.4;object-fit:cover;margin-bottom:12px}.ph-in{margin-top:30px}.ph-in img{width:100%;aspect-ratio:3/2;object-fit:cover}
