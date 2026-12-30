@@ -123,3 +123,7 @@
 .spot-t li{position:relative;padding:12px 0 12px 34px;border-top:1px solid #dfe2e7}.spot-t li b{display:block;font:600 1.02rem/1.35 var(--disp);color:var(--ink-t)}.spot-t li span{color:var(--soft-t);font-size:.95rem}
 .spot-t li::before{content:"";position:absolute;left:0;top:14px;width:19px;height:19px;border-radius:50%;background:#b3392a}.spot-t li.ok::before{background:#23744a}.spot-t li::after{content:"";position:absolute;left:5px;top:22.5px;width:9px;height:2px;background:#fff}.spot-t li.ok::after{left:7px;top:18px;width:5px;height:9px;background:none;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 @media (max-width:1000px){.spot{grid-template-columns:1fr}}@media (max-width:760px){.spot text{font-size:1.9px}.spot svg{margin-inline:calc(var(--pad)*-1);width:calc(100% + var(--pad)*2)}}
+
+/* beside the other drones */
+@media (min-width:761px){.vs3 tbody th{width:19%}}.who3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3.4vw,56px);margin-top:clamp(34px,4vw,60px)}.who3 li{border-top:1px solid var(--gold);padding-top:16px}.who3 p{color:var(--soft);margin-top:4px}.vs-src{margin-top:34px;max-width:62rem}
+@media (max-width:760px){.who3{grid-template-columns:1fr}}

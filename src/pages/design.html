@@ -1,0 +1,31 @@
+---
+title: Design your patrol: draw your lot and see the route
+desc: Drag the corners of your own lot, place the house, and see the line Sentinel would fly, how long a patrol takes and what the setup costs. Free, with nothing to fill in.
+og: assets/og/design.jpg
+ogalt: Design your patrol. Draw your lot and see the route.
+css: design
+js: design
+---
+<section class="sec black dz-top" aria-labelledby="h">
+<div class="wrap"><div class="dz-h"><h1 id="h">Draw your place. See the patrol.</h1><p class="lede">Drag the corners until it looks like your lot. The route, the time and the price keep up with you.</p></div>
+<div class="dz" id="dz">
+<div class="dz-v"><svg id="dz-svg" role="group" aria-label="Your lot from above"><g id="dz-g"></g><g id="dz-a" aria-hidden="true"></g><g id="dz-m"></g><g id="dz-c"></g></svg>
+<div class="dz-bar"><button type="button" id="dz-rm" disabled>Remove corner</button><button type="button" id="dz-reset">Start over</button><button type="button" id="dz-copy">Copy a link to this</button><button type="button" id="dz-print">Print</button></div>
+<p class="fine dz-tip">Drag a dot to move a corner. Tap a plus to add one. The house and the Post move too.</p></div>
+<div class="dz-p">
+<fieldset><legend>Start from</legend><div class="seg" id="dz-shape"><button type="button" data-s="typical" aria-pressed="true">Typical</button><button type="button" data-s="corner" aria-pressed="false">Corner lot</button><button type="button" data-s="culdesac" aria-pressed="false">Cul-de-sac</button><button type="button" data-s="half" aria-pressed="false">Half acre</button><button type="button" data-s="acre" aria-pressed="false">One acre</button></div></fieldset>
+<div class="dz-hs"><label for="dz-house">House on the ground <output id="dz-house-o" class="num"></output></label><input id="dz-house" type="range" min="800" max="6000" step="100" value="1900"></div>
+<dl class="dz-r" aria-live="polite"><div class="big"><dt>Full patrol</dt><dd id="dz-t"></dd></div><div><dt>Property line</dt><dd id="dz-l"></dd></div><div><dt>Lot</dt><dd id="dz-ar"></dd></div><div><dt>Farthest corner from the Post</dt><dd id="dz-f"></dd></div></dl>
+<p class="dz-n" id="dz-n" aria-live="polite"></p>
+<fieldset><legend>What should it cover?</legend><div class="seg" id="dz-kit"><button type="button" data-k="sentinel" aria-pressed="false">Outside</button><button type="button" data-k="complete" aria-pressed="true">Outside and in</button></div></fieldset>
+<fieldset><legend>Who should answer at 2 a.m.?</legend><div class="seg" id="dz-plan"><button type="button" data-p="essential" aria-pressed="false">You</button><button type="button" data-p="plus" aria-pressed="true">AeroHome</button><button type="button" data-p="total" aria-pressed="false">A trained agent</button></div></fieldset>
+<dl class="dz-c"><div><dt id="dz-kn"></dt><dd id="dz-kp"></dd></div><div><dt id="dz-pn"></dt><dd id="dz-pp"></dd></div><div class="big"><dt>First year</dt><dd id="dz-y"></dd></div></dl>
+<div id="dz-go">{{gold "/start" "{{CTA}}"}}</div>
+</div></div></div>
+</section>
+<section class="sec light pure" aria-labelledby="wh-h"><div class="wrap"><div class="head-row"><h2 id="wh-h">What the drawing is telling you</h2></div>
+<ol class="dz-w"><li><h3>The gold line is ten feet in</h3><p>Sentinel flies inside your boundary, never on it. At install we trace the real one from your county parcel record.</p></li><li><h3>The time is a careful guess</h3><p>It’s worked out from the length of the line. Trees, wires and slopes can add to it.</p></li><li><h3>The Post can go almost anywhere</h3><p>Near the middle means it reaches every corner sooner. <a class="lnk" href="/service-areas#spot">See what makes a good spot</a>.</p></li></ol></div></section>
+<section class="close bleed shade" aria-labelledby="end-h">
+{{pic "name":"dusk","alt":"A desert house at dusk with its windows lit","w":2880,"h":1800}}
+<div class="wrap"><div class="in"><h2 id="end-h">Now see what it does.</h2><p class="lede">Eight things that could happen at a house like yours, played out second by second.</p><div class="row"><a class="btn btn-line" href="/scenarios">Watch the scenarios</a></div></div></div>
+</section>

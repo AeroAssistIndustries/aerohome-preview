@@ -88,3 +88,9 @@
 .v-wait[hidden]{display:none}
 .viewer.tap .v-still img{opacity:1}
 .viewer.tap .v-still img{object-fit:contain;-webkit-mask:none;mask:none}
+
+/* how loud */
+.ld-c{margin-top:30px}.ld-c label{display:block;font-weight:600;margin-bottom:10px}.ld-c .num{color:var(--gold-hi)}
+.ld{display:grid;gap:34px}.ld-n{min-height:7em}.ld-n b{display:block;font:500 clamp(2.4rem,1.7rem + 2.4vw,4rem)/1.1 var(--disp)}.ld-n span{display:block;margin-top:10px;color:var(--soft);font-size:1.1rem}
+.ld-b{position:relative;height:74px;margin-inline:6px;border-top:4px solid var(--rule2)}.ld-b i{position:absolute;left:0;top:-15px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 0 6px rgba(243,220,156,.2);transition:left .15s}
+.ld-b span{position:absolute;top:16px;transform:translateX(-50%);font-size:.9rem;color:var(--soft);text-align:center}.ld-b span::before{content:"";position:absolute;left:50%;top:-19px;height:10px;border-left:2px solid var(--mute)}.ld-b small{display:block;color:var(--mute)}

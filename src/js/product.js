@@ -38,3 +38,6 @@ $$('.viewer').forEach((box) => {
 });
 // before and after
 $$('.wipe').forEach((w) => { const r = $('input', w), set = () => w.style.setProperty('--w', r.value + '%'); r.addEventListener('input', set); set(); });
+
+// how loud: the target at 25 feet, falling by six decibels each time the distance doubles
+{ const r = $('#ld-r'); if (r) { const set = () => { const d = +r.value, v = Math.round(65 - 20 * Math.log10(d / 25)); $('#ld-o').textContent = d + ' ft'; r.setAttribute('aria-valuetext', d + ' feet'); $('#ld-d').textContent = (d === 25 ? 'Under ' : 'About ') + v + ' dB'; $('#ld-s').textContent = v >= 63 ? 'Like a washing machine in the same room.' : v >= 58 ? 'Like people talking.' : v >= 50 ? 'Quieter than people talking.' : 'A little louder than a refrigerator.'; $('#ld-i').style.left = ((v - 36) / 40) * 100 + '%'; }; r.addEventListener('input', set); set(); } }
