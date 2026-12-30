@@ -64,6 +64,7 @@ document.querySelectorAll('[data-film]').forEach((f) => {
   const v = f.querySelector('video'), b = f.querySelector('button'), still = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData); let begun = false;
   const go = () => { begun = true; if (v.ended) v.currentTime = 0; const p = v.play(); if (p) p.catch(() => mark()); };
   const mark = () => { const on = !v.paused && !v.ended; f.dataset.on = on; b.querySelector('span').textContent = on ? 'Pause' : v.ended ? 'Play again' : 'Play'; };
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { v.poster = v.dataset.poster; o.disconnect(); } }, { rootMargin: '900px' }).observe(f);
   b.addEventListener('click', () => (!v.paused && !v.ended ? v.pause() : go())); ['play', 'pause', 'ended'].forEach((e) => v.addEventListener(e, mark)); mark();
   if (!still) new IntersectionObserver((e) => { if (e[0].isIntersecting && !begun) go(); else if (!e[0].isIntersecting && !v.paused) { v.pause(); begun = false; } }, { threshold: 0.45 }).observe(f);
 });

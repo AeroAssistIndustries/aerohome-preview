@@ -292,3 +292,4 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 .film button{position:absolute;right:var(--pad);bottom:clamp(16px,2.4vw,34px);display:inline-flex;align-items:center;gap:11px;min-height:46px;padding:0 18px;background:rgba(6,8,12,.78);border:1px solid rgba(255,255,255,.3);color:#fff;font:500 .96rem/1 var(--disp)}.film button:hover{border-color:var(--gold-hi)}
 .film button i{border:solid transparent;border-width:7px 0 7px 11px;border-left-color:var(--gold-hi)}.film[data-on=true] button i{border:0;width:11px;height:14px;background:linear-gradient(90deg,var(--gold-hi) 0 4px,transparent 4px 7px,var(--gold-hi) 7px)}
 @media (max-width:760px){.film video{aspect-ratio:1/1;object-position:38% 50%}}
+.film-g{background:#c9b8a3}.film-g video{object-position:50% 40%}@media (max-width:760px){.film-g video{object-position:44% 50%}}

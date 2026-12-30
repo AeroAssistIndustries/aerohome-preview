@@ -1,6 +1,8 @@
 ---
 title: AeroHome plans and pricing
 desc: Kits start at $999 and plans at $49 a month. Every plan has live patrols, AI checks and the app. Compare what happens on Essential, Plus and Total when someone is at the gate at 2 a.m.
+og: assets/og/plans.jpg
+ogalt: Plans and pricing. Kits from $999, plans from $49 a month.
 css: plans size
 js: plans size
 ---
@@ -81,6 +83,18 @@ Recovery key card, in a sealed envelope|y|y|y
 </section>
 <!--end-->
 
+<section class="sec light" id="over-time" aria-labelledby="ot-h">
+<div class="wrap split hi">
+<div><h2 id="ot-h">What it costs over time.</h2><p class="lede">You buy the kit once. After that it’s the plan. Choose both and see the whole number.</p></div>
+<div class="ot" id="ot" data-rate="<!--if founders-->39,69,119<!--else-->49,89,149<!--end-->">
+<fieldset><legend>Kit</legend><div class="ot-o"><label><input type="radio" name="ot-k" value="999"><span>Guardian Kit</span></label><label><input type="radio" name="ot-k" value="1499"><span>Sentinel Kit</span></label><label><input type="radio" name="ot-k" value="2299" checked><span>Complete</span></label></div></fieldset>
+<fieldset><legend>Plan</legend><div class="ot-o"><label><input type="radio" name="ot-p" value="0"><span>Essential</span></label><label><input type="radio" name="ot-p" value="1" checked><span>Plus</span></label><label><input type="radio" name="ot-p" value="2"><span>Total</span></label></div></fieldset>
+<div class="ins-r"><label for="ot-y">How long <output id="ot-yo" class="num">3 years</output></label><input id="ot-y" type="range" min="1" max="7" step="1" value="3"></div>
+<div class="ot-bar" aria-hidden="true"><i id="ot-b1"></i><i id="ot-b2"></i></div>
+<ul class="ot-key"><li><i></i>Kit, once <b class="num" id="ot-v1">$2,299</b></li><li><i></i>Plan <b class="num" id="ot-v2">$3,204</b></li></ul>
+<dl aria-live="polite"><div><dt>All together</dt><dd class="d" id="ot-t">$5,503</dd></div><div><dt>Per day</dt><dd class="d" id="ot-d">$5.03</dd></div></dl>
+<p class="fine">Before sales tax.</p>
+</div></div></section>
 <section class="sec light pure" id="insurance" aria-labelledby="ins-h">
 <div class="wrap split">
 <div><h2 id="ins-h">What your insurer might give back.</h2><p class="lede">Many home insurers take something off for a monitored system. It can be as much as 15%, and it's often less. Yours sets the number.</p></div>
