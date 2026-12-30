@@ -5,7 +5,7 @@
 @media (min-width:1101px),(min-width:761px) and (orientation:landscape){.p-sent>picture{left:30%;right:-6%;top:-2%;-webkit-mask:linear-gradient(90deg,transparent 1%,#000 24%);mask:linear-gradient(90deg,transparent 1%,#000 24%)}}
 .p-hero .wrap{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding-block:clamp(48px,11vh,130px) clamp(26px,4vh,44px)}
 .p-hero .in{display:grid;gap:20px;max-width:30rem}
-.p-hero h1{font-size:clamp(2.3rem,1.4rem + 3.4vw,4.1rem)}
+.p-hero h1{font-size:clamp(2.6rem,1.4rem + 4.6vw,5.4rem);line-height:1}
 .p-hero .row{margin-top:8px}
 .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(18px,3vw,44px);border-top:1px solid var(--rule2);padding-top:18px}
 .keys dt{font-size:.88rem;color:var(--mute)}

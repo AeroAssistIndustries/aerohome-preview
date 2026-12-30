@@ -53,7 +53,11 @@ $$('input[type=range]').forEach((r) => { fill(r); r.addEventListener('input', ()
 
 // phone bar between the opening and the closing call
 const bar = $('.pbar');
-if (bar) { const seen = new Set(), io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); bar.classList.toggle('on', !seen.size); }); $$('.hero,.close,.foot,[data-nobar]').forEach((e) => io.observe(e)); }
+if (bar) { const seen = new Set(), io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); bar.classList.toggle('on', !seen.size); }); $$('.close,.foot,[data-nobar],main .btn-gold').forEach((e) => io.observe(e)); }
+
+// where you are on a long page
+const sub = $('.sub');
+if (sub) { const l = $$('a', sub), t = l.map((a) => $(a.getAttribute('href'))), here = () => { const y = innerHeight * 0.35; let k = -1; t.forEach((e, i) => { if (e && e.getBoundingClientRect().top < y) k = i; }); l.forEach((a, i) => { const on = i === k; if (on !== a.hasAttribute('aria-current')) { on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); if (on && innerWidth < 761) a.closest('ul').scrollTo({ left: a.offsetLeft - 40, behavior: reduce ? 'auto' : 'smooth' }); } }); }; addEventListener('scroll', here, { passive: true }); here(); }
 
 // old one-page addresses still land in the right place
 const moved = { waitlist: 'start', founders: 'start', build: 'start', finder: 'start', system: 'sentinel', app: 'app', family: 'guardian#home', plans: 'plans', privacy: 'trust', faq: 'faq', how: 'how-it-works' };

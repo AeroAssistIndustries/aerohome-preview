@@ -23,5 +23,5 @@
 @media (max-width:1000px){
   .sim{grid-template-columns:1fr}
   .sim-view{margin-inline:calc(var(--pad)*-1)}
-  .sim-log{border-left:0;padding-left:0;min-height:560px}
+  .sim-log{border-left:0;padding-left:0;min-height:0}.sim-log:has(#sim-steps li){min-height:560px}
 }

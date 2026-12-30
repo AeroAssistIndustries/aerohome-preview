@@ -50,3 +50,4 @@
 @media (max-width:560px){.app-w{grid-template-columns:1fr}}
 @media (max-width:760px),(max-width:1100px) and (orientation:portrait){.p-app>picture img{object-position:84% 60%}}
 .p-app h1{max-width:none}.p-app h1 span{display:block}
+.p-app h1{font-size:clamp(2.2rem,1.4rem + 3vw,4rem);line-height:1.05}

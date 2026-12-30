@@ -18,8 +18,7 @@
 .sc-end{margin-top:18px;font:500 1.12rem/1.45 var(--disp);color:var(--gold-hi)}.ready .sc-end{opacity:0;transition:opacity .5s}.ready .over .sc-end{opacity:1}
 .sc-one[hidden]{display:none}
 .lots{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(30px,3.6vw,56px) clamp(20px,2.6vw,42px)}
-.lots svg{width:100%;height:auto;display:block;background:#fff;border:1px solid #dfe2e7;margin-bottom:16px}
-.lots .lot{fill:#f6f3ec;stroke:#10141b;stroke-width:1.6}.lots .hs{fill:#262d38}.lots .pool{fill:#7fc4cf}.lots .rd{fill:none;stroke:#c9cdd4;stroke-width:9}.lots .wash{fill:none;stroke:#b9a27c;stroke-width:3;stroke-dasharray:2 5}
+.lots svg{width:100%;height:auto;display:block;margin-bottom:16px}
 .lots .lap{fill:none;stroke:#a97c2c;stroke-width:1.6;stroke-dasharray:4 5}.lots .dot{fill:#c6912f;stroke:#fff;stroke-width:1.5}
 .lots h3{font-size:1.25rem}.lots p{color:var(--soft-t);margin-top:6px}.lots-k{font-size:.93rem}.lots-k b{color:var(--ink-t);font-weight:600;display:block}
 .tues{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(18px,2.2vw,36px)}.tues li{border-top:2px solid #c69a45;padding-top:14px}.tues time{font-size:.88rem;color:#8a6518}.tues p{margin-top:8px;color:var(--soft-t)}.tues b{display:block;color:var(--ink-t);font:600 1.08rem/1.35 var(--disp);margin-bottom:4px}

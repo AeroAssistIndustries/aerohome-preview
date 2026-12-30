@@ -294,3 +294,21 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 @media (max-width:760px){.film video{aspect-ratio:1/1;object-position:38% 50%}}
 .film-g{background:#c9b8a3}.film-g video{object-position:50% 40%}@media (max-width:760px){.film-g video{object-position:44% 50%}}
 .film-h{background:#c3a489}.film-h video{object-position:50% 60%}@media (max-width:760px){.film-h video{object-position:36% 60%}}
+
+/* moving round a long page */
+.sub{position:sticky;top:var(--head);z-index:30;background:rgba(8,11,16,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+.sub .wrap{display:flex;align-items:center;gap:clamp(20px,3vw,48px);min-height:50px}.sub b{font:600 1.02rem/1.2 var(--disp);white-space:nowrap}
+.sub ul{display:flex;gap:clamp(18px,2.2vw,36px);overflow-x:auto;scrollbar-width:none;margin-left:auto}.sub ul::-webkit-scrollbar{display:none}
+.sub a{display:block;padding:15px 0 13px;border-bottom:2px solid transparent;color:var(--soft);font:500 .93rem/1.2 var(--disp);text-decoration:none;white-space:nowrap}.sub a:hover{color:#fff}.sub a[aria-current]{color:var(--gold-hi);border-color:var(--gold)}
+body:has(.sub){--jump:52px}html:has(.sub){scroll-padding-top:calc(var(--head) + 50px)}
+@media (max-width:760px){.sub b{display:none}.sub ul{margin:0 calc(var(--pad)*-1);padding-inline:var(--pad)}.sub .wrap{min-height:46px}}
+/* closing pictures whose subject sits on the left move over to make room for the words */
+@media (min-width:1101px),(min-width:761px) and (orientation:landscape){.close.far>picture{left:30%;right:-2%;-webkit-mask:linear-gradient(90deg,transparent 2%,#000 34%);mask:linear-gradient(90deg,transparent 2%,#000 34%)}.close.far::after{background:linear-gradient(90deg,rgba(6,8,12,.9) 0,rgba(6,8,12,.4) 34%,transparent 52%)}}
+/* pictures drift a little as they pass */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference) and (min-width:761px){
+@keyframes drift{from{transform:scale(1.1) translateY(-3.4%)}to{transform:scale(1.1) translateY(3.4%)}}
+.close>picture img,.band>picture img,.post.bleed>picture img{animation:drift linear both;animation-timeline:view()}
+.day>picture{overflow:hidden}.day>picture img{animation:drift linear both;animation-timeline:view()}}}
+@media (min-width:761px){.close.far:has([src*="w-ice"])::after{background:linear-gradient(90deg,rgba(6,8,12,.94) 0,rgba(6,8,12,.72) 34%,rgba(6,8,12,.1) 70%)}}
+/* on a phone the machine sits above the words, not behind them */
+@media (max-width:760px){.close.up{min-height:0;padding-top:min(104vw,58vh)}.close.up>picture{bottom:auto;height:min(112vw,62vh);-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}.close.up::after{background:linear-gradient(transparent 0,transparent 30%,rgba(6,8,12,.35) 100%)}.close.up>picture img{object-position:var(--at,50%) 50%}}
