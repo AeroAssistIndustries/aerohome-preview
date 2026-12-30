@@ -112,3 +112,14 @@
 .go li{display:grid}.go li a{height:100%}
 
 .areas>div>picture img{width:100%;aspect-ratio:16/8.4;object-fit:cover;margin-bottom:12px}.ph-in{margin-top:30px}.ph-in img{width:100%;aspect-ratio:3/2;object-fit:cover}
+
+/* the spot finder */
+.spot{display:grid;grid-template-columns:minmax(0,8fr) minmax(280px,4fr);gap:clamp(24px,3.6vw,64px);align-items:start}.spot svg{width:100%;height:auto;display:block;border:1px solid #dfe2e7;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.spot text{font:500 1.25px/1 var(--body);fill:#4b5361}.spot text.w{fill:#e7eaf0}.spot .row{margin-top:18px}
+#sp-post{cursor:grab;outline:0;touch-action:none}.held #sp-post{cursor:grabbing}#sp-post .hit{fill:rgba(200,60,45,.14);stroke:#c8402f;stroke-width:.2;transition:fill .2s,stroke .2s}[data-ok=true] #sp-post .hit{fill:rgba(46,140,88,.18);stroke:#2e8c58}#sp-post:focus-visible .hit{stroke-width:.5}
+#sp-post .open{fill:#5a6270}#sp-post .body{fill:#1b212b}#sp-post .mk{fill:#e6b95c}#sp-line{stroke:#c69a45;stroke-width:.22;stroke-dasharray:.6 .5}
+#sp-zone{fill:#2e8c58;opacity:0;transition:opacity .3s}.zones #sp-zone{opacity:.34}
+.spot-t>p{font:500 1.25rem/1.4 var(--disp);min-height:2.8em;color:var(--soft-t)}.spot-t>p b{display:block;font-size:1.5rem;font-weight:500;color:#b3392a}[data-ok=true] .spot-t>p b{color:#23744a}
+.spot-t li{position:relative;padding:12px 0 12px 34px;border-top:1px solid #dfe2e7}.spot-t li b{display:block;font:600 1.02rem/1.35 var(--disp);color:var(--ink-t)}.spot-t li span{color:var(--soft-t);font-size:.95rem}
+.spot-t li::before{content:"";position:absolute;left:0;top:14px;width:19px;height:19px;border-radius:50%;background:#b3392a}.spot-t li.ok::before{background:#23744a}.spot-t li::after{content:"";position:absolute;left:5px;top:22.5px;width:9px;height:2px;background:#fff}.spot-t li.ok::after{left:7px;top:18px;width:5px;height:9px;background:none;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@media (max-width:1000px){.spot{grid-template-columns:1fr}}@media (max-width:760px){.spot text{font-size:1.9px}.spot svg{margin-inline:calc(var(--pad)*-1);width:calc(100% + var(--pad)*2)}}
