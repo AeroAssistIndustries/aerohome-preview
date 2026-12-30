@@ -53,7 +53,7 @@ $$('input[type=range]').forEach((r) => { fill(r); r.addEventListener('input', ()
 
 // phone bar between the opening and the closing call
 const bar = $('.pbar');
-if (bar) { const seen = new Set(), io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); bar.classList.toggle('on', !seen.size); }); $$('.close,.foot,[data-nobar],main .btn-gold').forEach((e) => io.observe(e)); }
+if (bar) { const seen = new Set(), io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); bar.classList.toggle('on', !seen.size); }); $$('.close,.foot,[data-nobar],main .btn-gold').forEach((e) => bar.contains(e) || io.observe(e)); }
 
 // where you are on a long page
 const sub = $('.sub');
