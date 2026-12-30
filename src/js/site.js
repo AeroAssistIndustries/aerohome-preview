@@ -56,7 +56,7 @@ const bar = $('.pbar');
 if (bar) { const seen = new Set(), io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); bar.classList.toggle('on', !seen.size); }); $$('.hero,.close,.foot,[data-nobar]').forEach((e) => io.observe(e)); }
 
 // old one-page addresses still land in the right place
-const moved = { waitlist: 'start', founders: 'start', build: 'start', finder: 'start', system: 'sentinel', app: 'hub#app', family: 'guardian#home', plans: 'plans', privacy: 'trust', faq: 'faq', how: 'how-it-works' };
+const moved = { waitlist: 'start', founders: 'start', build: 'start', finder: 'start', system: 'sentinel', app: 'app', family: 'guardian#home', plans: 'plans', privacy: 'trust', faq: 'faq', how: 'how-it-works' };
 if (location.pathname.replace(/index\.html$/, '').endsWith('/') && moved[location.hash.slice(1)]) location.replace('/' + moved[location.hash.slice(1)]);
 
 // ---- short films: play once when seen, hold the last frame

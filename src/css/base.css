@@ -115,7 +115,7 @@ p{text-wrap:pretty}
 .nav>.has{position:static}
 .mega{position:absolute;left:0;right:0;top:100%;background:#090c12;border-block:1px solid var(--rule);box-shadow:0 40px 60px -20px rgba(0,0,0,.8);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s}
 .open>.mega{opacity:1;visibility:visible;transform:none}
-.mega ul{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule)}
+.mega ul{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule)}
 .mega li{background:#090c12}
 .mega a{display:grid;gap:3px;padding:0 0 20px;height:100%;align-content:start;white-space:normal}
 .mega img{width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:12px;filter:brightness(.92);transition:filter .25s}

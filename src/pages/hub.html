@@ -1,5 +1,5 @@
 ---
-title: The AeroHome Hub and app
+title: The AeroHome Hub
 desc: The Hub is a small house-shaped box on your shelf that runs AeroHome's AI inside your home, with battery and cellular backup. The app puts live video, patrols and 911 in your pocket.
 og: assets/og/hub.jpg
 ogalt: The Hub. It thinks at home.
@@ -46,26 +46,9 @@ js: product hub inside size
 </div>
 </section>
 
-<section class="sec dark" id="app" aria-labelledby="app-h">
-<div class="wrap appx">
-<div class="app-copy"><h2 id="app-h">Your house, from anywhere.</h2><p class="lede">Try it. This is a working demo of the app, so tap around.</p>
-<ul class="app-tabs" role="tablist" aria-label="App screens"><li role="presentation"><button type="button" role="tab" id="t-home" aria-controls="s-home" aria-selected="true"><b>Home</b><span>Everything on one screen, and one switch to set it.</span></button></li><li role="presentation"><button type="button" role="tab" id="t-live" aria-controls="s-live" aria-selected="false" tabindex="-1"><b>Live</b><span>The alert gets through even when your phone is on silent. Then you see what Sentinel sees.</span></button></li><li role="presentation"><button type="button" role="tab" id="t-report" aria-controls="s-report" aria-selected="false" tabindex="-1"><b>Report</b><span>What happened, when, and a file ready for police.</span></button></li></ul></div>
-<div class="phone"><div class="scr"><div class="sb num"><span id="ph-time">9:41</span><span>5G</span></div>
-<div class="pane" role="tabpanel" id="s-home" aria-labelledby="t-home"><header><b>Home</b><span>Phoenix, AZ</span></header>
-<div class="big" id="arm-box"><span class="hub" id="arm-hub"><!--#hub-icon--></span><div><b id="arm-t">Armed, away</b><span id="arm-s">Set at 6:02 p.m.</span></div></div>
-<div class="modes seg" role="group" aria-label="Mode"><button type="button" data-mode="away" aria-pressed="true">Away</button><button type="button" data-mode="night" aria-pressed="false">Night</button><button type="button" data-mode="home" aria-pressed="false">Home</button></div>
-<ul class="rows"><li><span>Doors and windows</span><b>14 of 14 closed</b></li><li><span>Sentinel</span><b id="ph-sent">On the Post, 96%</b></li><li><span>Guardian</span><b id="ph-guard">On its rounds</b></li><li><span>Last patrol</span><b id="ph-last">12 min ago</b></li></ul>
-<div class="map" aria-hidden="true"><img src="/assets/img/cut-1000.webp" alt="" width="1000" height="700" loading="lazy"></div>
-<button type="button" class="go" id="ph-patrol">Send Sentinel now</button></div>
-<div class="pane" role="tabpanel" id="s-live" aria-labelledby="t-live" hidden><header><b>Side gate</b><span>Live</span></header>
-<div class="feed" id="feed">{{pic "name":"heat-3","alt":"Thermal view of a person standing behind a side gate","w":2400,"h":1500,"sizes":"560px"}}{{pic "name":"pov-3","alt":"","w":2400,"h":1500,"sizes":"560px","cls":"col"}}<i class="glare"></i><span class="chip red">Person, 98%</span></div>
-<div class="acts"><button type="button" data-act="light" aria-pressed="false">Spotlight</button><button type="button" data-act="talk" aria-pressed="false">Talk</button><button type="button" data-act="view" aria-pressed="false">Color</button></div>
-<p class="line" id="live-say" aria-live="polite">Sentinel is overhead. You're in control.</p><span class="call">Call 911</span></div>
-<div class="pane" role="tabpanel" id="s-report" aria-labelledby="t-report" hidden><header><b>Last night</b><span>Side gate</span></header>
-<ol class="tl"><li><time class="num">2:13:07</time>Sensor tripped</li><li><time class="num">2:13:16</time>Sentinel overhead</li><li><time class="num">2:13:20</time>Person confirmed</li><li><time class="num">2:13:25</time>Light and voice</li><li><time class="num">2:14:02</time>Left the property</li></ol>
-<ul class="rows"><li><span>Video</span><b>4K and thermal</b></li><li><span>Sealed</span><b>Encrypted</b></li></ul><button type="button" class="go" id="ph-share">Share with police</button><p class="line" id="share-say" aria-live="polite"></p></div>
-</div></div>
-</div>
+<section class="day app-t" id="app" aria-labelledby="app-h">
+{{pic "name":"n-phone","alt":"The Hub glowing red on a nightstand at 2:13 a.m., beside a phone showing that someone is at the side gate","w":2880,"h":1800,"cls":"left"}}
+<div class="wrap"><h2 id="app-h">Red here, ringing there.</h2><div><p class="lede">When the Hub turns red, your phone rings with live video, even on silent.</p><p style="margin-top:18px"><a class="btn btn-line" href="/app">Try the app</a></p></div></div>
 </section>
 
 <section class="sec light pure" aria-labelledby="spec-h">
