@@ -23,7 +23,7 @@ if (root) {
   const SCRIPT = {
     person: (e) => { const s = e.spot; return { steps: [
       [0, 'A sensor trips', `Something moved at the ${s}.`], [1.2, 'Sentinel launches', 'The Post opens and it lifts straight out.'], [e.eta, 'The Hub takes a look', 'It’s a person. 98% sure.'],
-      [e.eta + 1.6, 'Light on, voice on', '“You’re on camera. Police contact is ready.”'], [e.eta + 3.6, 'Your phone rings through', 'Live video, and 911 one tap away. On Total, an agent is already watching.'], [e.eta + 6.2, 'They leave', 'Nobody got in. The video is saved and sealed.']],
+      [e.eta + 1.6, 'Light on, voice on', '“You’re on camera. Police contact is ready.”'], [e.eta + 3.6, 'Your phone rings through', 'Live video, and 911 one tap away. On Total, an agent is already watching.'], [e.eta + 6.2, 'They leave', 'Nobody got in. The video is saved.']],
       state: [[0, 'Checking', 'off'], [e.eta, 'Person at the ' + s, 'red'], [e.eta + 7.4, 'All secure', '']], end: e.eta + 13, done: 'Nobody got inside, and you got one alert that mattered.' }; },
     raccoon: (e) => ({ steps: [
       [0, 'A sensor trips', 'Something warm is moving by the pool.'], [1.2, 'Sentinel launches', 'The Post opens and it lifts straight out.'], [e.eta, 'The Hub takes a look', 'It’s an animal. A raccoon, in fact.'], [e.eta + 1.8, 'It lets you sleep', 'No alert, no siren. The visit goes in the log.'], [e.eta + 3.2, 'Sentinel goes home', 'Back to the Post to charge.']],
