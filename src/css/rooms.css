@@ -17,7 +17,7 @@
 .rooms-list [aria-pressed=true] em{color:#ff8a80}
 .rooms-say{color:var(--soft);min-height:3.2em}
 .days{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.4vw,40px)}
-.days .note{background:#fff;border:1px solid var(--rule-t);border-radius:14px;padding:13px 16px 14px;box-shadow:0 14px 30px -20px rgba(16,20,27,.35);margin-bottom:22px;min-height:84px}
+.days .note{background:#fff;border:1px solid var(--rule-t);border-radius:14px;padding:13px 16px 14px;box-shadow:0 14px 30px -20px rgba(16,20,27,.35);margin-bottom:22px;min-height:94px}
 .days .note time{display:block;font-size:.8rem;color:var(--mute-t);margin-bottom:2px}.days .note b{font-weight:600;font-size:.98rem;line-height:1.35;display:block}
 .days h3{margin-bottom:6px}.days article>p:last-child{color:var(--soft-t)}
 .light .under{margin-top:34px}

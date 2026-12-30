@@ -1,0 +1,64 @@
+---
+title: The Post, Sentinel’s weatherproof dock
+desc: The Post is the small weatherproof house AeroHome’s patrol drone lives in. It opens its own roof, charges Sentinel in 10 to 20 minutes, and stays outside through desert heat, storms and Texas ice.
+og: assets/og/post.jpg
+ogalt: The Post. Sentinel’s house on your patio.
+css: product inside size close post
+js: product inside size post
+---
+<section class="p-hero p-sent p-post bleed" aria-labelledby="h">
+{{pic "name":"st-post","alt":"The Post with its roof open and Sentinel docked inside, a small lit window on its front","w":3200,"h":2000,"prio":true}}
+<div class="wrap"><div class="in"><h1 id="h">The Post</h1><p class="lede">Sentinel’s house. It sits on your patio, opens its own roof when something moves, and has the drone charged and ready for the next time.</p><div class="row">{{gold "/start?kit=sentinel" "{{CTA}}"}}<a class="btn btn-line" href="#look">Open the roof</a></div></div>
+<dl class="keys"><div><dt>Roof</dt><dd>Opens in about 6 seconds</dd></div><div><dt>Charging</dt><dd>10 to 20 minutes</dd></div><div><dt>Footprint</dt><dd>28 × 28 inches</dd></div><div><dt>If the power’s cut</dt><dd>Battery backup</dd></div></dl></div>
+</section>
+
+<section class="sec black" id="look" aria-labelledby="look-h">
+<div class="wrap"><div class="head-row"><h2 id="look-h">Open the roof.</h2><p class="lede">Slide it open and look in. Drag to walk around it.</p></div><div class="viewer short" data-model="post" data-still="st-post"><canvas role="img" aria-label="The Post in 3D. Drag to turn it, or use the arrow keys." tabindex="0"></canvas><p class="v-wait">Loading the 3D model</p></div>
+<div class="slide"><label for="roof">Open the roof</label><input id="roof" type="range" min="0" max="1" step="0.01" value="0.1" data-drive="roof"></div></div>
+</section>
+
+<section class="day" aria-labelledby="pday-h">
+<figure class="film" data-film><video muted playsinline preload="none" width="1440" height="810" data-poster="/assets/film/launch-poster.jpg" aria-label="The Post opens, the propellers spin up and Sentinel lifts out and hovers. No sound."><source src="/assets/film/launch.webm" type="video/webm"><source src="/assets/film/launch.mp4" type="video/mp4"></video><button type="button"><i aria-hidden="true"></i><span>Play</span></button></figure>
+<div class="wrap"><h2 id="pday-h">It belongs on a patio.</h2><p class="lede">Low, quiet and the color of shade. Most guests will take it for a planter.</p></div></section>
+<section class="sec black" id="close-up" aria-labelledby="close-up-h">
+<div class="wrap"><div class="head-row"><h2 id="close-up-h">Sealed against the weather.</h2><p class="lede">A rubber seal runs all the way round the rim, so rain stays out when the roof shuts.</p></div>
+<div class="cu one">
+<figure>{{pic "name":"m-roof","alt":"Close view of the open Post with Sentinel docked inside and the seal round the rim","w":2400,"h":1800,"sizes":"(max-width:760px) 100vw, 100vw"}}<figcaption>Sentinel, parked and charging.</figcaption></figure>
+</div></div>
+</section>
+
+<section class="wx" id="weather" aria-labelledby="wx-h">
+<div class="wx-v"><div class="wx-p on" data-wx="heat">{{pic "name":"w-heat","alt":"The Post with its roof shut on a bright patio in hard midday sun","w":2880,"h":1800}}</div><div class="wx-p" data-wx="storm">{{pic "name":"w-storm","alt":"The Post at night in heavy rain, its window glowing on the wet paving","w":2880,"h":1800}}</div><div class="wx-p" data-wx="ice">{{pic "name":"w-ice","alt":"The Post under a thick layer of snow, its window lighting the snow in front","w":2880,"h":1800}}</div></div>
+<div class="wrap"><div class="wx-top"><h2 id="wx-h">It lives outside. All year.</h2><div class="seg" role="group" aria-label="Choose the weather"><button type="button" data-wx-b="heat" aria-pressed="true">July, noon</button><button type="button" data-wx-b="storm" aria-pressed="false">A storm at night</button><button type="button" data-wx-b="ice" aria-pressed="false">A January freeze</button></div></div>
+<div class="wx-say" aria-live="polite"><div class="wx-t on" data-wx="heat"><div><h3>Hot outside. Shaded inside.</h3><p>Two skins of plastic with foam between them keep the sun off the battery.</p></div><dl><div><dt>95°F</dt><dd>inside, and a fan starts</dd></div><div><dt>113°F</dt><dd>and it stops charging until the battery cools</dd></div><div><dt>August</dt><dd>is when we leave one out in Phoenix all month to prove it</dd></div></dl></div><div class="wx-t" data-wx="storm" hidden><div><h3>It checks the wind first.</h3><p>Sentinel won’t fly in a storm, and the Post won’t open for one. Guardian and your door and window sensors keep watching.</p></div><dl><div><dt>27 mph</dt><dd>of wind, and the roof stays shut</dd></div><div><dt>One seal</dt><dd>in a single piece, all the way round the rim</dd></div><div><dt>Two drains</dt><dd>at the back of the landing pad, for anything that gets in</dd></div></dl></div><div class="wx-t" data-wx="ice" hidden><div><h3>It warms up before it charges.</h3><p>Lithium batteries hate being charged cold. A heater brings Sentinel’s up to temperature first.</p></div><dl><div><dt>41°F</dt><dd>and the heater comes on</dd></div><div><dt>32°F</dt><dd>or below, it never charges. It warms the battery first</dd></div><div><dt>A broom</dt><dd>is all it needs from you. Brush off heavy snow so the roof can lift</dd></div></dl></div></div></div>
+</section>
+
+<section class="sec light pure" id="inside" aria-labelledby="inside-h">
+<div class="wrap"><div class="head-row"><h2 id="inside-h">A small, well-built house.</h2><p class="lede">Dry upstairs, busy downstairs.</p></div>
+{{inside "pins":"x-post","alt":"The Post taken apart: roof, Sentinel, landing pad, walls and the electronics bay","w":2700,"h":3240,"parts":[[1, "Roof", "Two insulated halves. The motors can open it on battery."], [4, "Charging contacts", "Sentinel lands on them. No cable, no plug."], [3, "Landing pad", "The gold ring is what Sentinel aims for."], [6, "Walls", "Two skins with foam between, for July and for January."], [8, "Charger", "Tops up a patrol in 10 to 20 minutes."], [9, "Backup battery", "Brings Sentinel home when the power is out."], [11, "Heater and fan", "Keeps the battery at a temperature it likes."], [12, "Anchored base", "Bolted down at all four corners."]]
+}}</div>
+</section>
+
+<section class="sec dark" id="power" aria-labelledby="pw-h">
+<div class="wrap"><div class="head-row"><h2 id="pw-h">What if the power goes while Sentinel’s in the air?</h2><p class="lede">The Post was built around that question.</p></div>
+<ol class="pw"><li><b>The Post changes to its own battery</b><p>It’s under the landing pad, in the dry.</p></li><li><b>The roof opens anyway</b><p>The motors run on that battery too.</p></li><li><b>Sentinel comes home</b><p>It lands on the gold ring and the roof shuts over it.</p></li></ol>
+<p class="six-go"><a class="btn btn-line" href="/scenarios#power">Watch a power cut play out</a></p></div>
+</section>
+
+<section class="sec light" id="place" aria-labelledby="pl-h">
+<div class="wrap split"><div><h2 id="pl-h">Where would yours go?</h2><p class="lede">It wants level ground, open sky and an outdoor outlet. Drag one around a sample yard and see what makes a good spot.</p><div class="row"><a class="btn btn-line" href="/service-areas#spot">Find a spot</a></div></div>
+<figure class="pl-f">{{pic "name":"dawn","alt":"The Post open on a paved patio in morning sun, clear of the furniture","w":2880,"h":1800,"sizes":"(max-width:900px) 100vw, 56vw"}}</figure></div>
+</section>
+
+<section class="sec light pure" aria-labelledby="spec-h">
+<div class="wrap split hi">
+<div class="spec-l"><h2 id="spec-h">The details</h2>{{size post}}</div>
+<div><dl class="specs"><div><dt>Roof</dt><dd>Two insulated halves on side hinges, with a clutch that slips if a hand is in the way</dd></div><div><dt>Walls</dt><dd>Sun-stable plastic, two skins with foam between</dd></div><div><dt>Base</dt><dd>Aluminum plate, bolted down at four corners</dd></div><div><dt>Power</dt><dd>A weatherproof outdoor outlet with ground-fault protection</dd></div><div><dt>Charging</dt><dd>Four sprung contacts under Sentinel’s feet. No cable, no plug</dd></div><div><dt>Temperature</dt><dd>Heater below 41°F, fan above 95°F</dd></div><div><dt>Wind</dt><dd>Roof stays shut above 27 mph</dd></div><div><dt>Room to open</dt><dd>46 inches side to side</dd></div><div><dt>Upkeep</dt><dd>Brush leaves and dust off the roof once a week</dd></div><div><dt>Supply chain</dt><dd>NDAA §848-compliant hardware</dd></div></dl><p class="hint"><a class="lnk" href="/assets/docs/aerohome-sheet.pdf" target="_blank" rel="noopener">Print the one-page sheet</a></p></div>
+</div>
+</section>
+
+<section class="close bleed shade" aria-labelledby="end-h">
+{{pic "name":"launch","alt":"Sentinel rising from the open Post on a patio at dusk","w":2880,"h":1800}}
+<div class="wrap"><div class="in"><h2 id="end-h">A home for the night watch.</h2><p class="lede">The Sentinel Kit comes with the drone, the Post and the Hub for $1,499.</p><div class="row">{{gold "/start?kit=sentinel" "{{CTA}}"}}<a class="btn btn-line" href="/sentinel">Meet Sentinel</a></div></div></div>
+</section>
+<div class="pbar"><div><b>Sentinel Kit</b><small>$1,499</small></div>{{gold "/start?kit=sentinel" "{{CTAS}}" "sm"}}</div>
